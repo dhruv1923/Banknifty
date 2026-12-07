@@ -1,0 +1,16 @@
+providers:
+  csv:
+    enabled: true
+    priority: 1
+    type: "local_file"
+    data_dir: "data/raw/csv"
+  yahoo:
+    enabled: true
+    priority: 2
+    type: "market_api"
+    rate_limit_per_min: 60
+  nse:
+    enabled: true
+    priority: 3
+    type: "exchange_archive"
+    index_name: "NIFTY BANK"

@@ -1,0 +1,12 @@
+{
+  "PROV_RESEARCH_OBSERVATIONS_PANEL_c05c708c": {
+    "provenance_id": "PROV_RESEARCH_OBSERVATIONS_PANEL_c05c708c",
+    "dataset_name": "research_observations_panel",
+    "retrieved_at": "2026-10-02T16:46:29.819582",
+    "source": "CANONICAL_DUCKDB",
+    "source_reference": "data/processed/research_observations.parquet",
+    "git_commit": "UNKNOWN_COMMIT",
+    "content_hash": "c05c708cce50fcfd9255c91e8522f7c0c61dead6865a2aa8372a9b76e6c190a6",
+    "row_count": 460
+  }
+}

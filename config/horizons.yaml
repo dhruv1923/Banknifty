@@ -1,0 +1,16 @@
+horizons:
+  - id: "3M"
+    name: "3-Month Forward Return"
+    trading_days: 63
+    calendar_months: 3
+    is_primary: false
+  - id: "6M"
+    name: "6-Month Forward Return"
+    trading_days: 126
+    calendar_months: 6
+    is_primary: false
+  - id: "12M"
+    name: "12-Month Forward Return"
+    trading_days: 252
+    calendar_months: 12
+    is_primary: true

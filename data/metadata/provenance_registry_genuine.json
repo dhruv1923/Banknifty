@@ -1,0 +1,126 @@
+{
+  "PROV_GENUINE_STOCK_PRICES_a5b4aff7": {
+    "provenance_id": "PROV_GENUINE_STOCK_PRICES_a5b4aff7",
+    "dataset_name": "genuine_stock_prices",
+    "retrieved_at": "2026-12-06T06:30:56.001936",
+    "source": "YAHOO_FINANCE_API",
+    "source_reference": "data\\raw\\prices\\yahoo_stocks_2024-01-01_2026-01-01.csv",
+    "authenticity_status": "VERIFIED_GENUINE",
+    "git_commit": "UNKNOWN_COMMIT",
+    "content_hash": "a5b4aff70bfc98c1dac8b09792c3a2a1c767f8039ac3ebcca8c61d3af80e5391",
+    "row_count": 986
+  },
+  "PROV_GENUINE_BENCHMARKS_356bc4a7": {
+    "provenance_id": "PROV_GENUINE_BENCHMARKS_356bc4a7",
+    "dataset_name": "genuine_benchmarks",
+    "retrieved_at": "2026-12-06T06:30:57.154815",
+    "source": "YAHOO_FINANCE_API",
+    "source_reference": "data\\raw\\benchmarks\\yahoo_benchmarks_2024-01-01_2026-01-01.csv",
+    "authenticity_status": "VERIFIED_GENUINE",
+    "git_commit": "UNKNOWN_COMMIT",
+    "content_hash": "356bc4a75cd60f761312e42221e72fa20ddb968731a31baacafe6b75d0b4a008",
+    "row_count": 494
+  },
+  "PROV_GENUINE_BENCHMARKS_e5948588": {
+    "provenance_id": "PROV_GENUINE_BENCHMARKS_e5948588",
+    "dataset_name": "genuine_benchmarks",
+    "retrieved_at": "2026-12-06T06:40:50.004423",
+    "source": "YAHOO_FINANCE_API",
+    "source_reference": "data\\raw\\benchmarks\\yahoo_benchmarks_1995-01-01_2026-12-06.csv",
+    "authenticity_status": "VERIFIED_GENUINE",
+    "git_commit": "UNKNOWN_COMMIT",
+    "content_hash": "e594858818e3ff362cf6898885c5241a26113f399dd9813be4d2b27e95628a54",
+    "row_count": 4729
+  },
+  "PROV_GENUINE_STOCK_PRICES_4b8ad8aa": {
+    "provenance_id": "PROV_GENUINE_STOCK_PRICES_4b8ad8aa",
+    "dataset_name": "genuine_stock_prices",
+    "retrieved_at": "2026-12-06T06:41:23.022856",
+    "source": "YAHOO_FINANCE_API",
+    "source_reference": "data\\raw\\prices\\yahoo_stocks_1995-01-01_2026-12-06.csv",
+    "authenticity_status": "VERIFIED_GENUINE",
+    "git_commit": "UNKNOWN_COMMIT",
+    "content_hash": "4b8ad8aab386e560b9ff352f10560ce8ccaed70d51381bd3c620b14223a2e3cc",
+    "row_count": 80779
+  },
+  "PROV_GENUINE_FUNDAMENTALS_36c8ac35": {
+    "provenance_id": "PROV_GENUINE_FUNDAMENTALS_36c8ac35",
+    "dataset_name": "genuine_fundamentals",
+    "retrieved_at": "2026-12-06T06:44:46.346488",
+    "source": "HDFC_BANK_PRESS_RELEASE,ICICI_BANK_PRESS_RELEASE",
+    "source_reference": "data/raw/fundamentals/hdfc_icici_official_quarterly.csv",
+    "authenticity_status": "VERIFIED_GENUINE",
+    "git_commit": "UNKNOWN_COMMIT",
+    "content_hash": "36c8ac35937298a55c95dc4dfd313d0736bf9e646e1d185284f0adaeb8aece65",
+    "row_count": 14
+  },
+  "datasets": {
+    "fundamental_observations": {
+      "authenticity_status": "PARTIALLY_VERIFIED",
+      "source_authenticity_status": "VERIFIED_GENUINE",
+      "pipeline_mode": "GENUINE",
+      "source": "NSE_XBRL_REG33|NSE_RESULTS_API|NSE_REG33_FILING_PDF",
+      "source_reference": "fundamentals/bank_fundamentals_quarterly.csv",
+      "record_count": 708,
+      "verified_rows": 699,
+      "partially_verified_rows": 9,
+      "content_checksum": "f2b405437af694efbe5dfac7dbc6063ab4145a3ed33921450935b44505513cb0",
+      "updated_at": "2026-12-07T14:45:15.137293+00:00"
+    },
+    "bank_fundamentals_annual": {
+      "authenticity_status": "VERIFIED_GENUINE",
+      "pipeline_mode": "GENUINE",
+      "source": "NSE_XBRL_REG33|NSE_RESULTS_API|NSE_REG33_FILING_PDF",
+      "source_reference": "fundamentals/bank_fundamentals_annual.csv",
+      "record_count": 155,
+      "content_checksum": "b6ca7cadd432d16e106621766564f73894b254222c60a52bde683bb566727a89",
+      "updated_at": "2026-12-07T14:04:30.240596+00:00"
+    },
+    "fundamentals_raw_line_items": {
+      "authenticity_status": "VERIFIED_GENUINE",
+      "pipeline_mode": "GENUINE",
+      "source": "NSE_OFFICIAL_FILINGS",
+      "source_reference": "fundamentals/fundamentals_raw_line_items.csv",
+      "record_count": 20197,
+      "content_checksum": "967bed0fbad6c2e2de07e5a79003fad96de031d5df74822f3f5241fa1aaf60ea",
+      "updated_at": "2026-12-07T14:04:30.240596+00:00"
+    },
+    "issuer_history": {
+      "authenticity_status": "VERIFIED_GENUINE",
+      "pipeline_mode": "GENUINE",
+      "source": "NSE_CORPORATE_ANNOUNCEMENTS|NSE_INDICES",
+      "source_reference": "fundamentals/issuer_history.csv",
+      "record_count": 28,
+      "content_checksum": "b75e06cf46e03d42694d766de2c800156a0f49ea58b4afad396134d50f678641",
+      "updated_at": "2026-12-07T14:04:30.240596+00:00"
+    },
+    "fundamentals_source_manifest": {
+      "authenticity_status": "VERIFIED_GENUINE",
+      "pipeline_mode": "GENUINE",
+      "source": "NSE_OFFICIAL_ARCHIVES",
+      "source_reference": "provenance/fundamentals_source_manifest.csv",
+      "record_count": 1349,
+      "content_checksum": "287e7b368b86f1a39c57a5d9cc70dc94af20932f2ca47dfbf97d243f5749440a",
+      "updated_at": "2026-12-07T14:04:30.240596+00:00"
+    },
+    "constituent_history": {
+      "authenticity_status": "PARTIALLY_VERIFIED",
+      "pipeline_mode": "GENUINE",
+      "source": "NSE_INDICES_INDEXINCLEXCL_XLS",
+      "source_reference": "fundamentals/nifty_bank_verified_history.csv",
+      "record_count": 14,
+      "content_checksum": "8c4543f5e059c7f7a96cb482a059d51566696e568d01f035f4cf9e3263e69eea",
+      "updated_at": "2026-12-07T14:45:15.137293+00:00"
+    },
+    "companies": {
+      "authenticity_status": "VERIFIED_GENUINE",
+      "pipeline_mode": "GENUINE",
+      "source": "NSE_LISTED_BANK_UNIVERSE",
+      "record_count": 15,
+      "updated_at": "2026-12-07T14:45:15.137293+00:00"
+    }
+  },
+  "phase3_updated_at": "2026-12-07T14:04:30.240596+00:00",
+  "universe_note": "15-bank listed Indian banking research universe; NIFTY Bank Index historical reconstitutions verified through 2020-03-19 via NSE IndexInclExcl.xls (post-2020 index constituent changes marked PARTIALLY_VERIFIED).",
+  "remediation_updated_at": "2026-12-07T14:45:15.137293+00:00"
+}

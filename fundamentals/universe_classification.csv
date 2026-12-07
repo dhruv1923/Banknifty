@@ -1,0 +1,39 @@
+classification,ticker,symbol,entity_name,verified_start,verified_end,status,source_reference
+CURRENT_15_BANK_RESEARCH_UNIVERSE,AUBANK,AUBANK.NS,AU Small Finance Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,AXISBANK,AXISBANK.NS,Axis Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,BANDHANBNK,BANDHANBNK.NS,Bandhan Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,BANKBARODA,BANKBARODA.NS,Bank of Baroda,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,CANBK,CANBK.NS,Canara Bank,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,FEDERALBNK,FEDERALBNK.NS,The Federal Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,HDFCBANK,HDFCBANK.NS,HDFC Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,ICICIBANK,ICICIBANK.NS,ICICI Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,IDFCFIRSTB,IDFCFIRSTB.NS,IDFC First Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,INDUSINDBK,INDUSINDBK.NS,IndusInd Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,KOTAKBANK,KOTAKBANK.NS,Kotak Mahindra Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,PNB,PNB.NS,Punjab National Bank,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,RBLBANK,RBLBANK.NS,RBL Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,SBIN,SBIN.NS,State Bank of India,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+CURRENT_15_BANK_RESEARCH_UNIVERSE,YESBANK,YESBANK.NS,Yes Bank Limited,,,VERIFIED_GENUINE,NSE Equity Research Universe & duckDB prices/fundamentals (2014-2026)
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,ANDHRABANK,ANDHRABANK.NS,Andhra Bank (Amalgamated into Union Bank 2020-04-01),2001-11-01,2006-03-16,VERIFIED_GENUINE,"data/raw/indices/IndexInclExcl.xls (sheet: Nifty Bank, 2000-05-02 to 2020-03-19)"
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,AXISBANK,AXISBANK.NS,Axis Bank Ltd.,2006-03-16,,PARTIALLY_VERIFIED,data/raw/indices/IndexInclExcl.xls (inclusion verified; post-2020-03-19 exit unverified -> UNVERIFIED_POST_2020)
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,BANDHANBNK,BANDHANBNK.NS,Bandhan Bank Ltd.,2020-03-19,,PARTIALLY_VERIFIED,data/raw/indices/IndexInclExcl.xls (inclusion verified; post-2020-03-19 exit unverified -> UNVERIFIED_POST_2020)
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,CANBK,CANBK.NS,Canara Bank,2003-05-02,2018-04-02,VERIFIED_GENUINE,"data/raw/indices/IndexInclExcl.xls (sheet: Nifty Bank, 2000-05-02 to 2020-03-19)"
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,FEDERALBNK,FEDERALBNK.NS,Federal Bank Ltd.,2014-03-28,,PARTIALLY_VERIFIED,data/raw/indices/IndexInclExcl.xls (inclusion verified; post-2020-03-19 exit unverified -> UNVERIFIED_POST_2020)
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,IDBI,IDBI.NS,IDBI Bank Ltd.,2008-03-14,2012-04-27,VERIFIED_GENUINE,"data/raw/indices/IndexInclExcl.xls (sheet: Nifty Bank, 2000-05-02 to 2020-03-19)"
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,IDFCFIRSTB,IDFCFIRSTB.NS,IDFC Bank Ltd. (later IDFC First Bank Ltd.),2017-03-31,,PARTIALLY_VERIFIED,data/raw/indices/IndexInclExcl.xls (inclusion verified; post-2020-03-19 exit unverified -> UNVERIFIED_POST_2020)
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,INDUSINDBK,INDUSINDBK.NS,IndusInd Bank Ltd.,2011-10-10,,PARTIALLY_VERIFIED,data/raw/indices/IndexInclExcl.xls (inclusion verified; post-2020-03-19 exit unverified -> UNVERIFIED_POST_2020)
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,KOTAKBANK,KOTAKBANK.NS,Kotak Mahindra Bank Ltd.,2007-04-04,,PARTIALLY_VERIFIED,data/raw/indices/IndexInclExcl.xls (inclusion verified; post-2020-03-19 exit unverified -> UNVERIFIED_POST_2020)
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,PNB,PNB.NS,Punjab National Bank,2002-11-01,,PARTIALLY_VERIFIED,data/raw/indices/IndexInclExcl.xls (inclusion verified; post-2020-03-19 exit unverified -> UNVERIFIED_POST_2020)
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,RBLBANK,RBLBANK.NS,RBL Bank Ltd.,2018-04-02,,PARTIALLY_VERIFIED,data/raw/indices/IndexInclExcl.xls (inclusion verified; post-2020-03-19 exit unverified -> UNVERIFIED_POST_2020)
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,SYNDIBANK,SYNDIBANK.NS,Syndicate Bank (Amalgamated into Canara Bank 2020-04-01),2000-05-02,2007-04-04,VERIFIED_GENUINE,"data/raw/indices/IndexInclExcl.xls (sheet: Nifty Bank, 2000-05-02 to 2020-03-19)"
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,UNIONBANK,UNIONBANK.NS,Union Bank of India,2003-03-01,2014-03-28,VERIFIED_GENUINE,"data/raw/indices/IndexInclExcl.xls (sheet: Nifty Bank, 2000-05-02 to 2020-03-19)"
+HISTORICALLY_VERIFIED_NIFTY_BANK_CONSTITUENT,YESBANK,YESBANK.NS,Yes Bank Ltd.,2012-04-27,2020-03-19,VERIFIED_GENUINE,"data/raw/indices/IndexInclExcl.xls (sheet: Nifty Bank, 2000-05-02 to 2020-03-19)"
+UNVERIFIED_MEMBERSHIP_INTERVAL,HDFCBANK,HDFCBANK.NS,HDFC Bank Ltd.,,,PARTIALLY_VERIFIED,Pre-2000-05-02 NIFTY Bank incumbent start date and post-2020-03-19 continuity not itemized in IndexInclExcl.xls -> UNVERIFIED_MEMBERSHIP_INTERVAL
+UNVERIFIED_MEMBERSHIP_INTERVAL,ICICIBANK,ICICIBANK.NS,ICICI Bank Ltd.,,,PARTIALLY_VERIFIED,Pre-2000-05-02 NIFTY Bank incumbent start date and post-2020-03-19 continuity not itemized in IndexInclExcl.xls -> UNVERIFIED_MEMBERSHIP_INTERVAL
+UNVERIFIED_MEMBERSHIP_INTERVAL,SBIN,SBIN.NS,State Bank of India,,,PARTIALLY_VERIFIED,Pre-2000-05-02 NIFTY Bank incumbent start date and post-2020-03-19 continuity not itemized in IndexInclExcl.xls -> UNVERIFIED_MEMBERSHIP_INTERVAL
+UNVERIFIED_MEMBERSHIP_INTERVAL,BANKBARODA,BANKBARODA.NS,Bank of Baroda,,,PARTIALLY_VERIFIED,Pre-2000-05-02 NIFTY Bank incumbent start date & post-2020-03-19 reconstitution dates unverified in local circulars -> UNVERIFIED_MEMBERSHIP_INTERVAL
+UNVERIFIED_MEMBERSHIP_INTERVAL,AUBANK,AUBANK.NS,AU Small Finance Bank Ltd.,,,PARTIALLY_VERIFIED,Post-2020-03-19 NIFTY Bank inclusion circular not archived locally -> UNVERIFIED_POST_2020
+UNVERIFIED_MEMBERSHIP_INTERVAL,CANBK,CANBK.NS,Canara Bank,2020-03-20,,PARTIALLY_VERIFIED,2003-05-02 to 2018-04-02 interval verified in IndexInclExcl.xls; post-2020-03-19 re-inclusion circular not archived -> UNVERIFIED_POST_2020
+UNVERIFIED_MEMBERSHIP_INTERVAL,BANDHANBNK,BANDHANBNK.NS,Bandhan Bank Ltd.,2020-03-20,,PARTIALLY_VERIFIED,2020-03-19 inclusion verified in IndexInclExcl.xls; post-2020-03-19 exit/re-entry circulars not archived -> UNVERIFIED_POST_2020
+UNVERIFIED_MEMBERSHIP_INTERVAL,RBLBANK,RBLBANK.NS,RBL Bank Ltd.,2020-03-20,,PARTIALLY_VERIFIED,2018-04-02 inclusion verified in IndexInclExcl.xls; post-2020-03-19 exclusion circular not archived -> UNVERIFIED_POST_2020
+UNVERIFIED_MEMBERSHIP_INTERVAL,YESBANK,YESBANK.NS,Yes Bank Ltd.,2020-03-20,,PARTIALLY_VERIFIED,2012-04-27 to 2020-03-19 verified in IndexInclExcl.xls; post-2020-03-19 status circulars not archived -> UNVERIFIED_POST_2020

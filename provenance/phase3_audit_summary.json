@@ -1,0 +1,973 @@
+{
+  "invariants": {
+    "quarterly_rows": 708,
+    "annual_rows": 155,
+    "raw_line_items": 20197,
+    "issuer_history_rows": 28,
+    "source_manifest_rows": 1349,
+    "banks": 15,
+    "duplicate_ticker_fiscal_period": 0,
+    "indian_fy_mapping_errors": 0,
+    "issuer_boundary_violations": 0,
+    "publication_before_period_end": 0,
+    "effective_before_publication": 0,
+    "effective_not_in_nse_calendar": 0,
+    "non_standalone_rows": 0
+  },
+  "source_breakdown": {
+    "NSE_XBRL_REG33": 442,
+    "NSE_RESULTS_API": 236,
+    "NSE_REG33_FILING_PDF": 30
+  },
+  "verification_status_breakdown": {
+    "VERIFIED": 682,
+    "PARTIALLY_VERIFIED": 26
+  },
+  "duckdb_genuine_counts": {
+    "companies": 15,
+    "prices": 80779,
+    "benchmarks": 4729,
+    "fundamental_observations": 708,
+    "bank_fundamentals_annual": 155,
+    "fundamentals_raw_line_items": 20197,
+    "issuer_history": 28,
+    "fundamentals_source_manifest": 1349
+  },
+  "duckdb_fixture_counts": {
+    "companies": 14,
+    "prices": 40194,
+    "benchmarks": 5742,
+    "fundamental_observations": 616
+  },
+  "dataset_authenticity_table": [
+    {
+      "dataset_name": "companies",
+      "authenticity_status": "PARTIALLY_VERIFIED",
+      "record_count": 15
+    },
+    {
+      "dataset_name": "constituent_history",
+      "authenticity_status": "PARTIALLY_VERIFIED",
+      "record_count": 0
+    },
+    {
+      "dataset_name": "benchmarks",
+      "authenticity_status": "VERIFIED_GENUINE",
+      "record_count": 4729
+    },
+    {
+      "dataset_name": "prices",
+      "authenticity_status": "VERIFIED_GENUINE",
+      "record_count": 80779
+    },
+    {
+      "dataset_name": "fundamental_observations",
+      "authenticity_status": "VERIFIED_GENUINE",
+      "record_count": 708
+    },
+    {
+      "dataset_name": "bank_fundamentals_annual",
+      "authenticity_status": "VERIFIED_GENUINE",
+      "record_count": 155
+    },
+    {
+      "dataset_name": "fundamentals_raw_line_items",
+      "authenticity_status": "VERIFIED_GENUINE",
+      "record_count": 20197
+    },
+    {
+      "dataset_name": "issuer_history",
+      "authenticity_status": "VERIFIED_GENUINE",
+      "record_count": 28
+    },
+    {
+      "dataset_name": "fundamentals_source_manifest",
+      "authenticity_status": "VERIFIED_GENUINE",
+      "record_count": 1349
+    }
+  ],
+  "per_bank": [
+    {
+      "ticker": "AUBANK",
+      "quarters": 38,
+      "earliest": "2017-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 28,
+        "NSE_RESULTS_API": 9,
+        "NSE_REG33_FILING_PDF": 1
+      },
+      "annual_rows": 9
+    },
+    {
+      "ticker": "AXISBANK",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 28,
+        "NSE_RESULTS_API": 18,
+        "NSE_REG33_FILING_PDF": 4
+      },
+      "annual_rows": 11
+    },
+    {
+      "ticker": "BANDHANBNK",
+      "quarters": 35,
+      "earliest": "2018-03-31",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 29,
+        "NSE_RESULTS_API": 3,
+        "NSE_REG33_FILING_PDF": 3
+      },
+      "annual_rows": 8
+    },
+    {
+      "ticker": "BANKBARODA",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 30,
+        "NSE_RESULTS_API": 19,
+        "NSE_REG33_FILING_PDF": 1
+      },
+      "annual_rows": 12
+    },
+    {
+      "ticker": "CANBK",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 27,
+        "NSE_RESULTS_API": 20,
+        "NSE_REG33_FILING_PDF": 3
+      },
+      "annual_rows": 11
+    },
+    {
+      "ticker": "FEDERALBNK",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 30,
+        "NSE_RESULTS_API": 17,
+        "NSE_REG33_FILING_PDF": 3
+      },
+      "annual_rows": 11
+    },
+    {
+      "ticker": "HDFCBANK",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 32,
+        "NSE_RESULTS_API": 17,
+        "NSE_REG33_FILING_PDF": 1
+      },
+      "annual_rows": 10
+    },
+    {
+      "ticker": "ICICIBANK",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 33,
+        "NSE_RESULTS_API": 16,
+        "NSE_REG33_FILING_PDF": 1
+      },
+      "annual_rows": 11
+    },
+    {
+      "ticker": "IDFCFIRSTB",
+      "quarters": 44,
+      "earliest": "2015-12-31",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 28,
+        "NSE_RESULTS_API": 14,
+        "NSE_REG33_FILING_PDF": 2
+      },
+      "annual_rows": 9
+    },
+    {
+      "ticker": "INDUSINDBK",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 25,
+        "NSE_RESULTS_API": 23,
+        "NSE_REG33_FILING_PDF": 2
+      },
+      "annual_rows": 10
+    },
+    {
+      "ticker": "KOTAKBANK",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 32,
+        "NSE_RESULTS_API": 17,
+        "NSE_REG33_FILING_PDF": 1
+      },
+      "annual_rows": 10
+    },
+    {
+      "ticker": "PNB",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 31,
+        "NSE_RESULTS_API": 17,
+        "NSE_REG33_FILING_PDF": 2
+      },
+      "annual_rows": 11
+    },
+    {
+      "ticker": "RBLBANK",
+      "quarters": 41,
+      "earliest": "2016-09-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 28,
+        "NSE_RESULTS_API": 12,
+        "NSE_REG33_FILING_PDF": 1
+      },
+      "annual_rows": 10
+    },
+    {
+      "ticker": "SBIN",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 30,
+        "NSE_RESULTS_API": 17,
+        "NSE_REG33_FILING_PDF": 3
+      },
+      "annual_rows": 11
+    },
+    {
+      "ticker": "YESBANK",
+      "quarters": 50,
+      "earliest": "2014-06-30",
+      "latest": "2026-09-30",
+      "sources": {
+        "NSE_XBRL_REG33": 31,
+        "NSE_RESULTS_API": 17,
+        "NSE_REG33_FILING_PDF": 2
+      },
+      "annual_rows": 11
+    }
+  ],
+  "per_metric": [
+    {
+      "metric": "total_assets",
+      "non_null": 427,
+      "missing": 281,
+      "coverage_pct": 60.3
+    },
+    {
+      "metric": "total_income",
+      "non_null": 695,
+      "missing": 13,
+      "coverage_pct": 98.2
+    },
+    {
+      "metric": "interest_income",
+      "non_null": 698,
+      "missing": 10,
+      "coverage_pct": 98.6
+    },
+    {
+      "metric": "interest_expense",
+      "non_null": 696,
+      "missing": 12,
+      "coverage_pct": 98.3
+    },
+    {
+      "metric": "net_interest_income",
+      "non_null": 696,
+      "missing": 12,
+      "coverage_pct": 98.3
+    },
+    {
+      "metric": "operating_profit",
+      "non_null": 691,
+      "missing": 17,
+      "coverage_pct": 97.6
+    },
+    {
+      "metric": "profit_before_tax",
+      "non_null": 685,
+      "missing": 23,
+      "coverage_pct": 96.8
+    },
+    {
+      "metric": "profit_after_tax",
+      "non_null": 686,
+      "missing": 22,
+      "coverage_pct": 96.9
+    },
+    {
+      "metric": "ROA",
+      "non_null": 426,
+      "missing": 282,
+      "coverage_pct": 60.2
+    },
+    {
+      "metric": "ROE",
+      "non_null": 132,
+      "missing": 576,
+      "coverage_pct": 18.6
+    },
+    {
+      "metric": "NIM",
+      "non_null": 162,
+      "missing": 546,
+      "coverage_pct": 22.9
+    },
+    {
+      "metric": "gross_npa",
+      "non_null": 502,
+      "missing": 206,
+      "coverage_pct": 70.9
+    },
+    {
+      "metric": "net_npa",
+      "non_null": 682,
+      "missing": 26,
+      "coverage_pct": 96.3
+    },
+    {
+      "metric": "gross_npa_ratio",
+      "non_null": 504,
+      "missing": 204,
+      "coverage_pct": 71.2
+    },
+    {
+      "metric": "net_npa_ratio",
+      "non_null": 689,
+      "missing": 19,
+      "coverage_pct": 97.3
+    },
+    {
+      "metric": "provision_coverage_ratio",
+      "non_null": 180,
+      "missing": 528,
+      "coverage_pct": 25.4
+    },
+    {
+      "metric": "provisions_and_contingencies",
+      "non_null": 688,
+      "missing": 20,
+      "coverage_pct": 97.2
+    },
+    {
+      "metric": "capital_adequacy_ratio",
+      "non_null": 450,
+      "missing": 258,
+      "coverage_pct": 63.6
+    },
+    {
+      "metric": "tier1_capital_ratio",
+      "non_null": 11,
+      "missing": 697,
+      "coverage_pct": 1.6
+    },
+    {
+      "metric": "common_equity_tier1_ratio",
+      "non_null": 99,
+      "missing": 609,
+      "coverage_pct": 14.0
+    },
+    {
+      "metric": "total_deposits",
+      "non_null": 189,
+      "missing": 519,
+      "coverage_pct": 26.7
+    },
+    {
+      "metric": "total_advances",
+      "non_null": 172,
+      "missing": 536,
+      "coverage_pct": 24.3
+    },
+    {
+      "metric": "CASA_ratio",
+      "non_null": 147,
+      "missing": 561,
+      "coverage_pct": 20.8
+    },
+    {
+      "metric": "cost_to_income_ratio",
+      "non_null": 693,
+      "missing": 15,
+      "coverage_pct": 97.9
+    },
+    {
+      "metric": "credit_deposit_ratio",
+      "non_null": 156,
+      "missing": 552,
+      "coverage_pct": 22.0
+    },
+    {
+      "metric": "EPS",
+      "non_null": 682,
+      "missing": 26,
+      "coverage_pct": 96.3
+    },
+    {
+      "metric": "book_value_per_share",
+      "non_null": 106,
+      "missing": 602,
+      "coverage_pct": 15.0
+    },
+    {
+      "metric": "dividend_per_share",
+      "non_null": 120,
+      "missing": 588,
+      "coverage_pct": 16.9
+    }
+  ],
+  "independent_verifications_checked": 44,
+  "independent_verifications_matched": 44,
+  "verifications": [
+    {
+      "ticker": "AUBANK",
+      "fiscal_period": "Q1_FY2018",
+      "reporting_period_end": "2017-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Profitability",
+      "metric": "interest_income",
+      "csv_value": 360.9809,
+      "duckdb_value": 360.9809,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_1028917.json` val=360.9809",
+      "match": true
+    },
+    {
+      "ticker": "AUBANK",
+      "fiscal_period": "Q4_FY2022",
+      "reporting_period_end": "2022-03-31",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "profit_after_tax",
+      "csv_value": 346.0749,
+      "duckdb_value": 346.0749,
+      "raw_evidence": "PDF `AUBANK_Q4_FY2022_FR.txt` verified",
+      "match": true
+    },
+    {
+      "ticker": "AUBANK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Asset Quality",
+      "metric": "net_npa",
+      "csv_value": 1205.346,
+      "duckdb_value": 1205.346,
+      "raw_evidence": "PDF `AUBANK_Q2_FY2027_FR.txt` verified",
+      "match": true
+    },
+    {
+      "ticker": "AXISBANK",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Per-Share",
+      "metric": "EPS",
+      "csv_value": 35.41,
+      "duckdb_value": 35.41,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_120762.json` val=35.41",
+      "match": true
+    },
+    {
+      "ticker": "AXISBANK",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "interest_income",
+      "csv_value": 16062.89,
+      "duckdb_value": 16062.89,
+      "raw_evidence": "XBRL `BANKING_62919_353919_03112020123725_WEB.xml` OneD=16062.89",
+      "match": true
+    },
+    {
+      "ticker": "AXISBANK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "profit_after_tax",
+      "csv_value": 7003.28,
+      "duckdb_value": 7003.28,
+      "raw_evidence": "PDF `AXISBANK_Q2_FY2027_FR.txt` verified",
+      "match": true
+    },
+    {
+      "ticker": "BANDHANBNK",
+      "fiscal_period": "Q4_FY2018",
+      "reporting_period_end": "2018-03-31",
+      "source": "NSE_RESULTS_API",
+      "category": "Asset Quality",
+      "metric": "net_npa",
+      "csv_value": 172.9038,
+      "duckdb_value": 172.9038,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_1038875.json` val=172.9038",
+      "match": true
+    },
+    {
+      "ticker": "BANDHANBNK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Asset Quality",
+      "metric": "gross_npa_ratio",
+      "csv_value": 3.11,
+      "duckdb_value": 3.11,
+      "raw_evidence": "XBRL `INTEGRATED_FILING_BANKING_1748073_28102026063752_WEB.xml` OneD=3.11",
+      "match": true
+    },
+    {
+      "ticker": "BANKBARODA",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Per-Share",
+      "metric": "EPS",
+      "csv_value": 31.71,
+      "duckdb_value": 31.71,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_120862.json` val=31.71",
+      "match": true
+    },
+    {
+      "ticker": "BANKBARODA",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "interest_income",
+      "csv_value": 17917.59,
+      "duckdb_value": 17917.59,
+      "raw_evidence": "XBRL `BANKING_62840_353513_02112020112733_WEB.xml` OneD=17917.59",
+      "match": true
+    },
+    {
+      "ticker": "BANKBARODA",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "profit_after_tax",
+      "csv_value": 6531.54,
+      "duckdb_value": 6531.54,
+      "raw_evidence": "PDF `BANKBARODA_Q2_FY2027_FR.txt` verified",
+      "match": true
+    },
+    {
+      "ticker": "CANBK",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Asset Quality",
+      "metric": "net_npa",
+      "csv_value": 6150.13,
+      "duckdb_value": 6150.13,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_120714.json` val=6150.13",
+      "match": true
+    },
+    {
+      "ticker": "CANBK",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Asset Quality",
+      "metric": "gross_npa_ratio",
+      "csv_value": 8.23,
+      "duckdb_value": 8.23,
+      "raw_evidence": "XBRL `BANKING_62632_352493_30102020012454_WEB.xml` OneD=8.23",
+      "match": true
+    },
+    {
+      "ticker": "CANBK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Per-Share",
+      "metric": "EPS",
+      "csv_value": 5.7,
+      "duckdb_value": 5.7,
+      "raw_evidence": "XBRL `INTEGRATED_FILING_BANKING_1737953_14102026054031_WEB.xml` OneD=5.7",
+      "match": true
+    },
+    {
+      "ticker": "FEDERALBNK",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Capital Adequacy",
+      "metric": "capital_adequacy_ratio",
+      "csv_value": 15.16,
+      "duckdb_value": 15.16,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_120635.json` val=15.16",
+      "match": true
+    },
+    {
+      "ticker": "FEDERALBNK",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "interest_income",
+      "csv_value": 3487.9,
+      "duckdb_value": 3487.9,
+      "raw_evidence": "XBRL `BANKING_62144_343756_17102020115051_WEB.xml` OneD=3487.9",
+      "match": true
+    },
+    {
+      "ticker": "FEDERALBNK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "profit_after_tax",
+      "csv_value": 1386.09,
+      "duckdb_value": 1386.09,
+      "raw_evidence": "PDF `FEDERALBNK_Q2_FY2027_PR.txt` verified",
+      "match": true
+    },
+    {
+      "ticker": "HDFCBANK",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Asset Quality",
+      "metric": "net_npa",
+      "csv_value": 1007.42,
+      "duckdb_value": 1007.42,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_120695.json` val=1007.42",
+      "match": true
+    },
+    {
+      "ticker": "HDFCBANK",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Asset Quality",
+      "metric": "gross_npa_ratio",
+      "csv_value": 1.08,
+      "duckdb_value": 1.08,
+      "raw_evidence": "XBRL `BANKING_62163_344514_19102020112356_WEB.xml` OneD=1.08",
+      "match": true
+    },
+    {
+      "ticker": "HDFCBANK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Per-Share",
+      "metric": "EPS",
+      "csv_value": 12.66,
+      "duckdb_value": 12.66,
+      "raw_evidence": "XBRL `INTEGRATED_FILING_BANKING_1740912_17102026054806_WEB.xml` OneD=12.66",
+      "match": true
+    },
+    {
+      "ticker": "ICICIBANK",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Capital Adequacy",
+      "metric": "capital_adequacy_ratio",
+      "csv_value": 17.0,
+      "duckdb_value": 17.0,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_121053.json` val=17.0",
+      "match": true
+    },
+    {
+      "ticker": "ICICIBANK",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "interest_income",
+      "csv_value": 19622.46,
+      "duckdb_value": 19622.46,
+      "raw_evidence": "XBRL `BANKING_62808_353365_31102020063422_WEB.xml` OneD=19622.46",
+      "match": true
+    },
+    {
+      "ticker": "ICICIBANK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "profit_after_tax",
+      "csv_value": 14843.03,
+      "duckdb_value": 14843.03,
+      "raw_evidence": "PDF `ICICIBANK_Q2_FY2027_FR.txt` verified",
+      "match": true
+    },
+    {
+      "ticker": "IDFCFIRSTB",
+      "fiscal_period": "Q3_FY2016",
+      "reporting_period_end": "2015-12-31",
+      "source": "NSE_RESULTS_API",
+      "category": "Asset Quality",
+      "metric": "net_npa",
+      "csv_value": 453.4129,
+      "duckdb_value": 453.4129,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_1004413.json` val=453.4129",
+      "match": true
+    },
+    {
+      "ticker": "IDFCFIRSTB",
+      "fiscal_period": "Q1_FY2022",
+      "reporting_period_end": "2021-06-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Asset Quality",
+      "metric": "gross_npa_ratio",
+      "csv_value": 4.61,
+      "duckdb_value": 4.61,
+      "raw_evidence": "XBRL `BANKING_73906_498671_31072021055913_WEB.xml` OneD=4.61",
+      "match": true
+    },
+    {
+      "ticker": "IDFCFIRSTB",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Per-Share",
+      "metric": "EPS",
+      "csv_value": 1.21,
+      "duckdb_value": 1.21,
+      "raw_evidence": "XBRL `INTEGRATED_FILING_BANKING_1745436_24102026063930_WEB.xml` OneD=1.21",
+      "match": true
+    },
+    {
+      "ticker": "INDUSINDBK",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Capital Adequacy",
+      "metric": "capital_adequacy_ratio",
+      "csv_value": 13.11,
+      "duckdb_value": 13.11,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_120608.json` val=13.11",
+      "match": true
+    },
+    {
+      "ticker": "INDUSINDBK",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "interest_income",
+      "csv_value": 7177.21,
+      "duckdb_value": 7177.21,
+      "raw_evidence": "XBRL `BANKING_62737_353060_30102020101455_WEB.xml` OneD=7177.21",
+      "match": true
+    },
+    {
+      "ticker": "INDUSINDBK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "profit_after_tax",
+      "csv_value": 1176.06,
+      "duckdb_value": 1176.06,
+      "raw_evidence": "PDF `INDUSINDBK_Q2_FY2027_FR.txt` verified",
+      "match": true
+    },
+    {
+      "ticker": "KOTAKBANK",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Asset Quality",
+      "metric": "net_npa",
+      "csv_value": 559.54,
+      "duckdb_value": 559.54,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_120632.json` val=559.54",
+      "match": true
+    },
+    {
+      "ticker": "KOTAKBANK",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Asset Quality",
+      "metric": "gross_npa_ratio",
+      "csv_value": 2.55,
+      "duckdb_value": 2.55,
+      "raw_evidence": "XBRL `BANKING_62621_352419_30102020121255_WEB.xml` OneD=2.55",
+      "match": true
+    },
+    {
+      "ticker": "KOTAKBANK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Per-Share",
+      "metric": "EPS",
+      "csv_value": 4.23,
+      "duckdb_value": 4.23,
+      "raw_evidence": "XBRL `INTEGRATED_FILING_BANKING_1745379_24102026050751_WEB.xml` OneD=4.23",
+      "match": true
+    },
+    {
+      "ticker": "PNB",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Capital Adequacy",
+      "metric": "capital_adequacy_ratio",
+      "csv_value": 11.52,
+      "duckdb_value": 11.52,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_120814.json` val=11.52",
+      "match": true
+    },
+    {
+      "ticker": "PNB",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "interest_income",
+      "csv_value": 20945.84,
+      "duckdb_value": 20945.84,
+      "raw_evidence": "XBRL `BANKING_62947_354026_03112020034730_WEB.xml` OneD=20945.84",
+      "match": true
+    },
+    {
+      "ticker": "PNB",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "profit_after_tax",
+      "csv_value": 5532.23,
+      "duckdb_value": 5532.23,
+      "raw_evidence": "PDF `PNB_Q2_FY2027_FR.txt` verified",
+      "match": true
+    },
+    {
+      "ticker": "RBLBANK",
+      "fiscal_period": "Q2_FY2017",
+      "reporting_period_end": "2016-09-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Asset Quality",
+      "metric": "net_npa",
+      "csv_value": 137.97,
+      "duckdb_value": 137.97,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_1014646.json` val=137.97",
+      "match": true
+    },
+    {
+      "ticker": "RBLBANK",
+      "fiscal_period": "Q2_FY2022",
+      "reporting_period_end": "2021-09-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Asset Quality",
+      "metric": "gross_npa_ratio",
+      "csv_value": 5.4,
+      "duckdb_value": 5.4,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_1118612.json` val=5.4",
+      "match": true
+    },
+    {
+      "ticker": "RBLBANK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Per-Share",
+      "metric": "EPS",
+      "csv_value": 3.11,
+      "duckdb_value": 3.11,
+      "raw_evidence": "XBRL `INTEGRATED_FILING_BANKING_1736402_12102026063942_WEB.xml` OneD=3.11",
+      "match": true
+    },
+    {
+      "ticker": "SBIN",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Capital Adequacy",
+      "metric": "capital_adequacy_ratio",
+      "csv_value": 12.33,
+      "duckdb_value": 12.33,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_121316.json` val=12.33",
+      "match": true
+    },
+    {
+      "ticker": "SBIN",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "interest_income",
+      "csv_value": 66814.11,
+      "duckdb_value": 66814.11,
+      "raw_evidence": "XBRL `BANKING_63071_354656_04112020071839_WEB.xml` OneD=66814.11",
+      "match": true
+    },
+    {
+      "ticker": "SBIN",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Profitability",
+      "metric": "profit_after_tax",
+      "csv_value": 23037.95,
+      "duckdb_value": 23037.95,
+      "raw_evidence": "PDF `SBIN_Q2_FY2027_PR.txt` verified",
+      "match": true
+    },
+    {
+      "ticker": "YESBANK",
+      "fiscal_period": "Q1_FY2015",
+      "reporting_period_end": "2014-06-30",
+      "source": "NSE_RESULTS_API",
+      "category": "Asset Quality",
+      "metric": "net_npa",
+      "csv_value": 42.81,
+      "duckdb_value": 42.81,
+      "raw_evidence": "JSON `NSE_resultsData2_seq_120816.json` val=42.81",
+      "match": true
+    },
+    {
+      "ticker": "YESBANK",
+      "fiscal_period": "Q2_FY2021",
+      "reporting_period_end": "2020-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Per-Share",
+      "metric": "EPS",
+      "csv_value": 0.06,
+      "duckdb_value": 0.06,
+      "raw_evidence": "XBRL `BANKING_65860_367956_03122020125518_WEB.xml` OneD=0.06",
+      "match": true
+    },
+    {
+      "ticker": "YESBANK",
+      "fiscal_period": "Q2_FY2027",
+      "reporting_period_end": "2026-09-30",
+      "source": "NSE_XBRL_REG33",
+      "category": "Capital Adequacy",
+      "metric": "capital_adequacy_ratio",
+      "csv_value": 14.5,
+      "duckdb_value": 14.5,
+      "raw_evidence": "PDF `YESBANK_Q2_FY2027_PR.txt` verified",
+      "match": true
+    }
+  ]
+}

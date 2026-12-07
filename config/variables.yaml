@@ -1,0 +1,117 @@
+profitability:
+  roa:
+    variable_id: "roa"
+    display_name: "Return on Assets (%)"
+    definition: "Net Profit after tax divided by Total Assets"
+    formula: "Net Profit / Total Assets * 100"
+    unit: "percentage"
+    frequency: "quarterly"
+    expected_direction: "positive"
+    higher_is_favorable: true
+  roe:
+    variable_id: "roe"
+    display_name: "Return on Equity (%)"
+    definition: "Net Profit after tax divided by Shareholder Equity"
+    formula: "Net Profit / Shareholders Equity * 100"
+    unit: "percentage"
+    frequency: "quarterly"
+    expected_direction: "positive"
+    higher_is_favorable: true
+  nim:
+    variable_id: "nim"
+    display_name: "Net Interest Margin (%)"
+    definition: "Net Interest Income divided by Average Earning Assets"
+    formula: "NII / Average Earning Assets * 100"
+    unit: "percentage"
+    frequency: "quarterly"
+    expected_direction: "positive"
+    higher_is_favorable: true
+  eps_growth:
+    variable_id: "eps_growth_yoy"
+    display_name: "EPS Growth YoY (%)"
+    definition: "Year-over-Year growth in Earnings Per Share"
+    formula: "(EPS_t - EPS_t-4) / EPS_t-4 * 100"
+    unit: "percentage"
+    frequency: "quarterly"
+    expected_direction: "positive"
+    higher_is_favorable: true
+
+asset_quality:
+  gnpa_ratio:
+    variable_id: "gnpa_ratio"
+    display_name: "Gross NPA Ratio (%)"
+    definition: "Gross Non-Performing Assets divided by Gross Advances"
+    formula: "Gross NPA / Gross Advances * 100"
+    unit: "percentage"
+    frequency: "quarterly"
+    expected_direction: "negative"
+    higher_is_favorable: false
+  nnpa_ratio:
+    variable_id: "nnpa_ratio"
+    display_name: "Net NPA Ratio (%)"
+    definition: "Net Non-Performing Assets divided by Net Advances"
+    formula: "Net NPA / Net Advances * 100"
+    unit: "percentage"
+    frequency: "quarterly"
+    expected_direction: "negative"
+    higher_is_favorable: false
+  provision_coverage_ratio:
+    variable_id: "provision_coverage_ratio"
+    display_name: "Provision Coverage Ratio (%)"
+    definition: "Total Provisions divided by Gross NPA"
+    formula: "Provisions / Gross NPA * 100"
+    unit: "percentage"
+    frequency: "quarterly"
+    expected_direction: "positive"
+    higher_is_favorable: true
+
+capital_and_liquidity:
+  crar:
+    variable_id: "crar"
+    display_name: "CRAR / CAR (%)"
+    definition: "Capital to Risk-Weighted Assets Ratio"
+    formula: "Total Capital / Risk Weighted Assets * 100"
+    unit: "percentage"
+    frequency: "quarterly"
+    expected_direction: "positive"
+    higher_is_favorable: true
+  casa_ratio:
+    variable_id: "casa_ratio"
+    display_name: "CASA Ratio (%)"
+    definition: "Current Account and Savings Account deposits divided by Total Deposits"
+    formula: "(CASA Deposits / Total Deposits) * 100"
+    unit: "percentage"
+    frequency: "quarterly"
+    expected_direction: "positive"
+    higher_is_favorable: true
+
+efficiency:
+  cost_to_income_ratio:
+    variable_id: "cost_to_income_ratio"
+    display_name: "Cost-to-Income Ratio (%)"
+    definition: "Operating Expenses divided by Total Operating Income"
+    formula: "Operating Expenses / Net Operating Income * 100"
+    unit: "percentage"
+    frequency: "quarterly"
+    expected_direction: "negative"
+    higher_is_favorable: false
+
+valuation:
+  pb_ratio:
+    variable_id: "pb_ratio"
+    display_name: "Price-to-Book Ratio"
+    definition: "Market Price per share divided by Book Value per share"
+    formula: "Price / Book Value per Share"
+    unit: "multiple"
+    frequency: "quarterly"
+    expected_direction: "ambiguous"
+    higher_is_favorable: null
+  pe_ratio:
+    variable_id: "pe_ratio"
+    display_name: "Price-to-Earnings Ratio"
+    definition: "Market Price per share divided by Trailing 12M EPS"
+    formula: "Price / TTM EPS"
+    unit: "multiple"
+    frequency: "quarterly"
+    expected_direction: "ambiguous"
+    higher_is_favorable: null
