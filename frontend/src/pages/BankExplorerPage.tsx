@@ -13,6 +13,7 @@ import {
   YAxis,
 } from 'recharts';
 import { fetchApi, formatInr, formatNum, formatPct } from '../api';
+import { InfoIcon, PermanentExplanation, TermLabel } from '../components/HelpTooltip';
 import {
   AccessibleChart,
   EmptyState,
@@ -227,15 +228,21 @@ export function BankExplorerPage({
                         {bankDetail.company.active_to ? `Excluded ${bankDetail.company.active_to.slice(0, 10)}` : 'Active Constituent'}
                       </span>
                     </div>
-                    <p style={{ fontSize: '0.83rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
-                      ISIN: <span className="mono">{bankDetail.company.isin || 'N/A'}</span> &bull; Index Tenure:{' '}
-                      <span className="mono">{bankDetail.company.active_from.slice(0, 10)}</span> &rarr;{' '}
-                      <span className="mono">{bankDetail.company.active_to ? bankDetail.company.active_to.slice(0, 10) : 'Present'}</span>
+                    <p style={{ fontSize: '0.83rem', color: 'var(--text-muted)', marginTop: '0.2rem', display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+                      <span>
+                        ISIN: <span className="mono">{bankDetail.company.isin || 'N/A'}</span> &bull; Index Tenure:{' '}
+                        <span className="mono">{bankDetail.company.active_from.slice(0, 10)}</span> &rarr;{' '}
+                        <span className="mono">{bankDetail.company.active_to ? bankDetail.company.active_to.slice(0, 10) : 'Present'}</span>
+                      </span>
+                      <InfoIcon termKey="isin" />
                     </p>
                   </div>
                   {bankDetail.latest_fundamentals && (
                     <div>
-                      <div className="field-label">Latest Reported Quarter</div>
+                      <div className="field-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.28rem' }}>
+                        <span>Latest Reported Quarter</span>
+                        <InfoIcon termKey="reporting_period" />
+                      </div>
                       <div className="mono" style={{ fontWeight: 700, color: 'var(--accent-text)' }}>
                         {bankDetail.latest_fundamentals.reporting_period} ({bankDetail.latest_fundamentals.as_of_date})
                       </div>
@@ -252,24 +259,31 @@ export function BankExplorerPage({
                   subtext={`Window Return: ${formatPct(bankDetail.price_metrics.period_return_pct, 2, true)}`}
                   tone={(bankDetail.price_metrics.period_return_pct ?? 0) >= 0 ? 'positive' : 'negative'}
                   icon={<TrendingUp size={18} />}
+                  helpKey="latest_close_price"
                 />
                 <KpiCard
                   label="ROE / ROA"
                   value={`${formatPct(bankDetail.latest_fundamentals?.roe)} / ${formatPct(bankDetail.latest_fundamentals?.roa)}`}
                   subtext={`NIM: ${formatPct(bankDetail.latest_fundamentals?.nim)}`}
                   tone="accent"
+                  helpKey="roe"
+                  helpSummary="Latest reported Return on Equity, Return on Assets, and Net Interest Margin."
                 />
                 <KpiCard
                   label="Gross NPA / Net NPA"
                   value={`${formatPct(bankDetail.latest_fundamentals?.gnpa_ratio)} / ${formatPct(bankDetail.latest_fundamentals?.nnpa_ratio)}`}
                   subtext={`PCR: ${formatPct(bankDetail.latest_fundamentals?.provision_coverage_ratio)}`}
                   tone="neutral"
+                  helpKey="gnpa_ratio"
+                  helpSummary="Shows stressed assets (GNPA, NNPA) alongside provision coverage buffer (PCR)."
                 />
                 <KpiCard
                   label="CRAR / CASA / Cost-Inc"
                   value={`${formatPct(bankDetail.latest_fundamentals?.crar)} / ${formatPct(bankDetail.latest_fundamentals?.casa_ratio)}`}
                   subtext={`Cost-to-Income: ${formatPct(bankDetail.latest_fundamentals?.cost_to_income_ratio)}`}
                   tone="neutral"
+                  helpKey="crar"
+                  helpSummary="Summarizes regulatory capital adequacy (CRAR), low-cost deposit share (CASA), and operating cost ratio."
                 />
               </div>
 
@@ -277,6 +291,7 @@ export function BankExplorerPage({
               <div className="grid-2">
                 <AccessibleChart
                   title={`${bankDetail.company.symbol.replace('.NS', '')} vs NIFTY Bank (Base = 100)`}
+                  helpKey="normalized_index_100"
                   description={`Normalized historical price performance within constituent tenure (${bankDetail.price_resolution} frequency).`}
                   summary={`Period return: ${formatPct(bankDetail.price_metrics.period_return_pct, 2, true)}, Volatility: ${formatPct(bankDetail.price_metrics.volatility_pct)}, Max Drawdown: ${formatPct(bankDetail.price_metrics.max_drawdown_pct)}.`}
                   height={300}
@@ -326,6 +341,7 @@ export function BankExplorerPage({
 
                 <AccessibleChart
                   title="Quarterly Fundamental Ratio Trajectory"
+                  helpKey="roa"
                   description="Historical ROA (%), NIM (%), and Net NPA (%) across reported quarters."
                   height={300}
                   tableData={bankDetail.fundamentals_history}
@@ -362,25 +378,27 @@ export function BankExplorerPage({
 
               {/* Historical Fundamentals Table */}
               <div className="panel">
-                <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.75rem' }}>
-                  Historical Quarterly Fundamental Filings ({bankDetail.fundamentals_history.length} Quarters)
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.2rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                  <span>Historical Quarterly Fundamental Filings ({bankDetail.fundamentals_history.length} Quarters)</span>
+                  <InfoIcon termKey="effective_date" />
                 </h3>
-                <div className="table-wrap" style={{ maxHeight: 360, overflowY: 'auto' }}>
+                <PermanentExplanation termKey="excess_12m_return" className="mb-2" />
+                <div className="table-wrap" style={{ maxHeight: 360, overflowY: 'auto', marginTop: '0.6rem' }}>
                   <table className="data-table">
                     <caption className="sr-only">Historical fundamental ratios for {bankDetail.company.company_name}</caption>
                     <thead>
                       <tr>
-                        <th scope="col">Period</th>
-                        <th scope="col">Effective Date</th>
-                        <th scope="col">ROE</th>
-                        <th scope="col">ROA</th>
-                        <th scope="col">NIM</th>
-                        <th scope="col">GNPA</th>
-                        <th scope="col">NNPA</th>
-                        <th scope="col">CASA</th>
-                        <th scope="col">CRAR</th>
-                        <th scope="col">Cost/Inc</th>
-                        <th scope="col">12M Excess Ret</th>
+                        <th scope="col"><TermLabel label="Period" termKey="reporting_period" /></th>
+                        <th scope="col"><TermLabel label="Effective Date" termKey="effective_date" /></th>
+                        <th scope="col"><TermLabel label="ROE" termKey="roe" /></th>
+                        <th scope="col"><TermLabel label="ROA" termKey="roa" /></th>
+                        <th scope="col"><TermLabel label="NIM" termKey="nim" /></th>
+                        <th scope="col"><TermLabel label="GNPA" termKey="gnpa_ratio" /></th>
+                        <th scope="col"><TermLabel label="NNPA" termKey="nnpa_ratio" /></th>
+                        <th scope="col"><TermLabel label="CASA" termKey="casa_ratio" /></th>
+                        <th scope="col"><TermLabel label="CRAR" termKey="crar" /></th>
+                        <th scope="col"><TermLabel label="Cost/Inc" termKey="cost_to_income_ratio" /></th>
+                        <th scope="col"><TermLabel label="12M Excess Ret" termKey="excess_12m_return" /></th>
                       </tr>
                     </thead>
                     <tbody>
@@ -445,6 +463,7 @@ export function BankExplorerPage({
           <div className="grid-2">
             <AccessibleChart
               title="Profitability Comparison (ROE, ROA, NIM)"
+              helpKey="roe"
               description="Latest available profitability ratios for selected banking peers."
               height={290}
               tableData={profitabilityChartData}
@@ -478,6 +497,7 @@ export function BankExplorerPage({
 
             <AccessibleChart
               title="Asset Quality & Efficiency (GNPA, NNPA, Cost/Income)"
+              helpKey="gnpa_ratio"
               description="Lower values indicate stronger asset quality and higher operating efficiency."
               height={290}
               tableData={qualityEfficiencyData}
@@ -512,6 +532,7 @@ export function BankExplorerPage({
 
           <AccessibleChart
             title="Normalized Price Performance Comparison vs NIFTY Bank (Base = 100)"
+            helpKey="normalized_index_100"
             description={`Price trajectory over ${dateRange.startDate} to ${dateRange.endDate}.`}
             height={300}
             tableData={comparePrices}
@@ -553,10 +574,12 @@ export function BankExplorerPage({
 
           {/* Side-by-Side Comparison Matrix */}
           <div className="panel">
-            <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.75rem' }}>
-              Side-by-Side Fundamental Comparison Matrix
+            <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.2rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+              <span>Side-by-Side Fundamental Comparison Matrix</span>
+              <InfoIcon termKey="composite_f_score" />
             </h3>
-            <div className="table-wrap">
+            <PermanentExplanation termKey="composite_f_score" />
+            <div className="table-wrap" style={{ marginTop: '0.65rem' }}>
               <table className="data-table">
                 <caption className="sr-only">Side-by-side bank comparison table</caption>
                 <thead>
@@ -569,43 +592,43 @@ export function BankExplorerPage({
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Reporting Period</td>
+                    <td><TermLabel label="Reporting Period" termKey="reporting_period" /></td>
                     {comparedRows.map((b) => <td key={b.symbol} className="mono">{b.reporting_period}</td>)}
                   </tr>
                   <tr>
-                    <td>ROE (%)</td>
+                    <td><TermLabel label="ROE (%)" termKey="roe" /></td>
                     {comparedRows.map((b) => <td key={b.symbol} className="mono">{formatPct(b.roe)}</td>)}
                   </tr>
                   <tr>
-                    <td>ROA (%)</td>
+                    <td><TermLabel label="ROA (%)" termKey="roa" /></td>
                     {comparedRows.map((b) => <td key={b.symbol} className="mono">{formatPct(b.roa)}</td>)}
                   </tr>
                   <tr>
-                    <td>NIM (%)</td>
+                    <td><TermLabel label="NIM (%)" termKey="nim" /></td>
                     {comparedRows.map((b) => <td key={b.symbol} className="mono">{formatPct(b.nim)}</td>)}
                   </tr>
                   <tr>
-                    <td>Gross NPA (%)</td>
+                    <td><TermLabel label="Gross NPA (%)" termKey="gnpa_ratio" /></td>
                     {comparedRows.map((b) => <td key={b.symbol} className="mono">{formatPct(b.gnpa_ratio)}</td>)}
                   </tr>
                   <tr>
-                    <td>Net NPA (%)</td>
+                    <td><TermLabel label="Net NPA (%)" termKey="nnpa_ratio" /></td>
                     {comparedRows.map((b) => <td key={b.symbol} className="mono">{formatPct(b.nnpa_ratio)}</td>)}
                   </tr>
                   <tr>
-                    <td>CASA Ratio (%)</td>
+                    <td><TermLabel label="CASA Ratio (%)" termKey="casa_ratio" /></td>
                     {comparedRows.map((b) => <td key={b.symbol} className="mono">{formatPct(b.casa_ratio)}</td>)}
                   </tr>
                   <tr>
-                    <td>CRAR (%)</td>
+                    <td><TermLabel label="CRAR (%)" termKey="crar" /></td>
                     {comparedRows.map((b) => <td key={b.symbol} className="mono">{formatPct(b.crar)}</td>)}
                   </tr>
                   <tr>
-                    <td>Cost-to-Income (%)</td>
+                    <td><TermLabel label="Cost-to-Income (%)" termKey="cost_to_income_ratio" /></td>
                     {comparedRows.map((b) => <td key={b.symbol} className="mono">{formatPct(b.cost_to_income_ratio)}</td>)}
                   </tr>
                   <tr>
-                    <td>Composite F-Score</td>
+                    <td><TermLabel label="Composite F-Score" termKey="composite_f_score" /></td>
                     {comparedRows.map((b) => <td key={b.symbol} className="mono">{formatNum(b.composite_f_score, 3)}</td>)}
                   </tr>
                 </tbody>

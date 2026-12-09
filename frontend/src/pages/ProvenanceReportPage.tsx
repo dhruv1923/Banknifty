@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Database, ExternalLink, FileText, ShieldCheck } from 'lucide-react';
 import { fetchApi } from '../api';
+import { InfoIcon, PermanentExplanation, TermLabel } from '../components/HelpTooltip';
 import { ErrorState, KpiCard, LoadingState } from '../components/ui';
 import type { DataSourceItem } from '../types';
 
@@ -72,34 +73,40 @@ export function ProvenanceReportPage() {
           subtext={`Audit Status: ${quality?.status ?? 'Unknown'}`}
           tone="positive"
           icon={<ShieldCheck size={18} />}
+          helpKey="data_quality_score"
         />
         <KpiCard
           label="Duplicate Keys"
           value={quality ? String(quality.duplicate_observations) : 'Unavailable'}
           subtext="Primary key: (symbol, as_of_date)"
           icon={<Database size={18} />}
+          helpKey="duplicate_keys"
         />
         <KpiCard
           label="Anomalies Flagged"
           value={quality ? String(quality.anomalies_detected.length) : 'Unavailable'}
           subtext="CRAR < 0 or GNPA > 100% checks"
+          helpKey="anomalies_flagged"
         />
         <KpiCard
           label="Panel SHA-256 Digest"
           value={latestProv?.content_hash ? `${latestProv.content_hash.slice(0, 12)}...` : 'N/A'}
           subtext={latestProv?.row_count ? `${latestProv.row_count} hashed observations` : 'Provenance registry'}
+          helpKey="panel_sha256"
         />
       </div>
 
       {/* Data Sources & Honest Provenance */}
       <div className="panel">
-        <h2 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.25rem' }}>
-          Active Dataset Provenance & Ingestion Adapters
+        <h2 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.25rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+          <span>Active Dataset Provenance &amp; Ingestion Adapters</span>
+          <InfoIcon termKey="provenance_mode" />
         </h2>
-        <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '0.9rem' }}>
+        <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '0.35rem' }}>
           Reflects the exact active records stored in DuckDB (`data/processed/research_bank.duckdb`) alongside available ingestion adapters.
         </p>
-        <div className="grid-2">
+        <PermanentExplanation termKey="lookahead_bias_control" />
+        <div className="grid-2" style={{ marginTop: '0.75rem' }}>
           {sources.map((src) => (
             <div key={src.id} className="panel" style={{ background: 'var(--bg-subtle)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', marginBottom: '0.4rem' }}>
@@ -111,7 +118,7 @@ export function ProvenanceReportPage() {
               </div>
               <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '0.6rem' }}>{src.scope}</p>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                <strong>Bias Control:</strong> {src.bias_mitigation}
+                <strong>Bias Control <InfoIcon termKey="lookahead_bias_control" />:</strong> {src.bias_mitigation}
               </div>
               <div className="mono" style={{ fontSize: '0.76rem', color: 'var(--accent-text)', marginTop: '0.45rem' }}>
                 {src.records}
@@ -123,8 +130,9 @@ export function ProvenanceReportPage() {
 
       {/* Point-in-Time Constituent History */}
       <div className="panel">
-        <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.25rem' }}>
-          Point-in-Time NIFTY Bank Constituent Membership History ({history.length} Banks)
+        <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.25rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+          <span>Point-in-Time NIFTY Bank Constituent Membership History ({history.length} Banks)</span>
+          <InfoIcon termKey="survivorship_bias_control" />
         </h3>
         <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
           Tracks inclusions (IDFC First, Bandhan, AU Bank) and exclusions (Yes Bank, RBL Bank) to prevent survivorship bias.
@@ -136,10 +144,10 @@ export function ProvenanceReportPage() {
               <tr>
                 <th scope="col">Ticker</th>
                 <th scope="col">Company Name</th>
-                <th scope="col">Effective From</th>
-                <th scope="col">Effective To</th>
+                <th scope="col"><TermLabel label="Effective From" termKey="isin" /></th>
+                <th scope="col"><TermLabel label="Effective To" termKey="isin" /></th>
                 <th scope="col">Reference</th>
-                <th scope="col">Status</th>
+                <th scope="col"><TermLabel label="Status" termKey="constituent_status" /></th>
               </tr>
             </thead>
             <tbody>

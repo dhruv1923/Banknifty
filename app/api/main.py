@@ -7,17 +7,23 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.api.services import (
     compute_correlations,
+    compute_custom_portfolio_analysis,
+    compute_descriptive_stats,
     compute_portfolio_analysis,
     compute_regression_analysis,
+    compute_robustness_analysis,
+    compute_strategy_backtest,
+    compute_vif_analysis,
     get_bank_detail,
     get_fundamental_definitions,
     get_fundamentals_panel,
     get_market_overview,
     get_market_prices_comparison,
+    predict_bank_return,
     resolve_repo_path,
     safe_df_to_records,
     sanitize_json,
@@ -272,6 +278,8 @@ def bank_detail(
 
 @app.get("/screener")
 def fundamental_screener(
+    search: Optional[str] = None,
+    as_of_date: Optional[str] = None,
     min_roe: Optional[float] = None,
     max_roe: Optional[float] = None,
     min_roa: Optional[float] = None,
@@ -282,16 +290,35 @@ def fundamental_screener(
     max_gnpa: Optional[float] = None,
     min_nnpa: Optional[float] = None,
     max_nnpa: Optional[float] = None,
+    min_pcr: Optional[float] = None,
+    max_pcr: Optional[float] = None,
     min_crar: Optional[float] = None,
+    max_crar: Optional[float] = None,
     min_casa: Optional[float] = None,
+    max_casa: Optional[float] = None,
+    min_cost_to_income: Optional[float] = None,
     max_cost_to_income: Optional[float] = None,
+    min_loan_growth: Optional[float] = None,
+    max_loan_growth: Optional[float] = None,
+    min_deposit_growth: Optional[float] = None,
+    max_deposit_growth: Optional[float] = None,
+    min_pb: Optional[float] = None,
+    max_pb: Optional[float] = None,
+    min_pe: Optional[float] = None,
+    max_pe: Optional[float] = None,
+    min_f_score: Optional[float] = None,
+    max_f_score: Optional[float] = None,
     active_only: bool = False,
     sort_by: str = "composite_f_score",
     sort_dir: str = "desc",
+    page: int = Query(1, ge=1),
+    page_size: int = Query(10, ge=1, le=100),
 ) -> Dict[str, Any]:
     try:
         return screen_banks(
             db,
+            search=search,
+            as_of_date=as_of_date,
             min_roe=min_roe,
             max_roe=max_roe,
             min_roa=min_roa,
@@ -302,44 +329,104 @@ def fundamental_screener(
             max_gnpa=max_gnpa,
             min_nnpa=min_nnpa,
             max_nnpa=max_nnpa,
+            min_pcr=min_pcr,
+            max_pcr=max_pcr,
             min_crar=min_crar,
+            max_crar=max_crar,
             min_casa=min_casa,
+            max_casa=max_casa,
+            min_cost_to_income=min_cost_to_income,
             max_cost_to_income=max_cost_to_income,
+            min_loan_growth=min_loan_growth,
+            max_loan_growth=max_loan_growth,
+            min_deposit_growth=min_deposit_growth,
+            max_deposit_growth=max_deposit_growth,
+            min_pb=min_pb,
+            max_pb=max_pb,
+            min_pe=min_pe,
+            max_pe=max_pe,
+            min_f_score=min_f_score,
+            max_f_score=max_f_score,
             active_only=active_only,
             sort_by=sort_by,
             sort_dir=sort_dir,
+            page=page,
+            page_size=page_size,
         )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
         logger.error(f"Error screening banks: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Bank screening failed.")
 
 
 # ============================================================================
 # MODULE 5: STATISTICAL & ECONOMETRIC RESEARCH
 # ============================================================================
 
+def _parse_csv_param(raw: Optional[str], allow_empty: bool = False) -> Optional[List[str]]:
+    if raw is None:
+        return None
+    items = [x.strip() for x in raw.split(",") if x.strip()]
+    if not items and allow_empty:
+        return None
+    return items
+
+
 @app.get("/statistics/descriptive")
-def get_descriptive_stats() -> List[Dict[str, Any]]:
-    p = resolve_repo_path("reports/tables/descriptive_statistics.csv")
-    if p.exists():
-        df = pd.read_csv(p)
-        return safe_df_to_records(df)
-    return []
+def get_descriptive_stats(
+    variables: Optional[str] = None,
+    include_returns: bool = True,
+    symbols: Optional[str] = None,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    try:
+        return compute_descriptive_stats(
+            db,
+            variables=_parse_csv_param(variables),
+            include_returns=include_returns,
+            symbols=_parse_csv_param(symbols, allow_empty=True),
+            start_date=start_date,
+            end_date=end_date,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        logger.error(f"Error computing descriptive statistics: {e}")
+        raise HTTPException(status_code=500, detail="Descriptive statistics calculation failed.")
 
 
 @app.get("/statistics/vif")
-def get_vif_stats() -> List[Dict[str, Any]]:
-    p = resolve_repo_path("reports/tables/vif_results.csv")
-    if p.exists():
-        df = pd.read_csv(p)
-        return safe_df_to_records(df)
-    return []
+def get_vif_stats(
+    predictors: Optional[str] = None,
+    dependent_var: Optional[str] = None,
+    symbols: Optional[str] = None,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+) -> List[Dict[str, Any]]:
+    try:
+        return compute_vif_analysis(
+            db,
+            predictors=_parse_csv_param(predictors),
+            dependent_var=dependent_var,
+            symbols=_parse_csv_param(symbols, allow_empty=True),
+            start_date=start_date,
+            end_date=end_date,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        logger.error(f"Error computing VIF diagnostics: {e}")
+        raise HTTPException(status_code=500, detail="VIF calculation failed.")
 
 
 @app.get("/statistics/correlation")
 def get_correlation_matrix(
-    method: str = Query("pearson", pattern="^(pearson|spearman)$"),
+    method: str = "pearson",
     include_returns: bool = True,
+    variables: Optional[str] = None,
+    symbols: Optional[str] = None,
     start_date: Optional[str] = None,
     end_date: Optional[str] = None,
 ) -> Dict[str, Any]:
@@ -348,24 +435,16 @@ def get_correlation_matrix(
             db,
             method=method,
             include_returns=include_returns,
+            variables=_parse_csv_param(variables),
+            symbols=_parse_csv_param(symbols, allow_empty=True),
             start_date=start_date,
             end_date=end_date,
         )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
         logger.error(f"Error computing correlation matrix: {e}")
-        p = resolve_repo_path("reports/tables/correlation_matrix.csv")
-        if p.exists():
-            df = pd.read_csv(p, index_col=0)
-            variables = list(df.columns)
-            matrix = []
-            for row_var in variables:
-                row_data: Dict[str, Any] = {"variable": row_var}
-                for col_var in variables:
-                    val = df.loc[row_var, col_var]
-                    row_data[col_var] = round(float(val), 4) if pd.notnull(val) else None
-                matrix.append(row_data)
-            return sanitize_json({"method": "pearson", "variables": variables, "matrix": matrix, "pvalues": []})
-        return {"method": method, "variables": [], "matrix": [], "pvalues": []}
+        raise HTTPException(status_code=500, detail="Correlation matrix calculation failed.")
 
 
 @app.get("/econometrics/regression")
@@ -374,55 +453,54 @@ def get_regression_results(
     dependent_var: str = "excess_12m_return",
     cov_type: str = "clustered",
     predictors: Optional[str] = None,
+    symbols: Optional[str] = None,
     start_date: Optional[str] = None,
     end_date: Optional[str] = None,
 ) -> Dict[str, Any]:
-    # Preserve fast precomputed response for default call without filters
-    if (
-        model_type is None
-        and dependent_var == "excess_12m_return"
-        and cov_type == "clustered"
-        and predictors is None
-        and start_date is None
-        and end_date is None
-    ):
-        p = resolve_repo_path("reports/generated/results.json")
-        if p.exists():
-            with open(p, "r", encoding="utf-8") as f:
-                data = sanitize_json(json.load(f))
-                econ = data.get("econometrics", {})
-                rob = data.get("robustness", {}).get("fdr_adjusted_pvalues", {})
-                pvals_corr = rob.get("pvals_corrected", [])
-                rejects = rob.get("reject", [])
-                for idx, coef in enumerate(econ.get("coefficients", [])):
-                    if idx < len(pvals_corr):
-                        coef["fdr_q_value"] = pvals_corr[idx]
-                        coef["fdr_significant"] = rejects[idx]
-                return econ
     try:
-        pred_list = [x.strip() for x in predictors.split(",") if x.strip()] if predictors else None
         return compute_regression_analysis(
             db,
             model_type=model_type or "twoway_fe",
             dependent_var=dependent_var,
-            predictors=pred_list,
+            predictors=_parse_csv_param(predictors),
             cov_type=cov_type,
+            symbols=_parse_csv_param(symbols, allow_empty=True),
             start_date=start_date,
             end_date=end_date,
         )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
         logger.error(f"Error computing regression: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Econometric regression failed.")
 
 
 @app.get("/econometrics/robustness")
-def get_robustness_results() -> Dict[str, Any]:
-    p = resolve_repo_path("reports/generated/results.json")
-    if p.exists():
-        with open(p, "r", encoding="utf-8") as f:
-            data = sanitize_json(json.load(f))
-            return data.get("robustness", {})
-    return {}
+def get_robustness_results(
+    model_type: str = "twoway_fe",
+    dependent_var: str = "excess_12m_return",
+    cov_type: str = "clustered",
+    predictors: Optional[str] = None,
+    symbols: Optional[str] = None,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+) -> Dict[str, Any]:
+    try:
+        return compute_robustness_analysis(
+            db,
+            model_type=model_type,
+            dependent_var=dependent_var,
+            predictors=_parse_csv_param(predictors),
+            cov_type=cov_type,
+            symbols=_parse_csv_param(symbols, allow_empty=True),
+            start_date=start_date,
+            end_date=end_date,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        logger.error(f"Error computing subperiod robustness analysis: {e}")
+        raise HTTPException(status_code=500, detail="Subperiod robustness analysis failed.")
 
 
 # ============================================================================
@@ -445,6 +523,7 @@ def get_portfolio_analysis(
     transaction_cost_bps: float = Query(0.0, ge=0.0, le=200.0),
     start_date: Optional[str] = None,
     end_date: Optional[str] = None,
+    mar_pct: Optional[float] = None,
 ) -> Dict[str, Any]:
     try:
         return compute_portfolio_analysis(
@@ -453,10 +532,101 @@ def get_portfolio_analysis(
             transaction_cost_bps=transaction_cost_bps,
             start_date=start_date,
             end_date=end_date,
+            mar_pct=mar_pct,
         )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
         logger.error(f"Error computing portfolio analysis: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Portfolio analysis calculation failed.")
+
+
+class CustomPortfolioRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    weights_pct: Dict[str, float] = Field(..., description="Mapping of ticker symbol to percentage weight (e.g. 25.0).")
+    normalize_weights: bool = Field(False, description="When True, explicitly normalize positive weights to 100%.")
+    rebalance_mode: str = Field("quarterly", description="quarterly or buy_and_hold.")
+    missing_return_policy: str = Field("strict", description="strict or renormalize_available.")
+    transaction_cost_bps: float = Field(0.0, ge=0.0, le=200.0)
+    mar_pct: Optional[float] = Field(None, description="Annual Minimum Acceptable Return (%) for Sortino calculation.")
+    benchmark_symbol: str = Field("^NSEBANK", description="^NSEBANK or ^NSEI.")
+    start_date: Optional[str] = None
+    end_date: Optional[str] = None
+
+
+@app.post("/portfolio/custom")
+def run_custom_portfolio(payload: CustomPortfolioRequest) -> Dict[str, Any]:
+    try:
+        return compute_custom_portfolio_analysis(
+            db,
+            weights_pct=payload.weights_pct,
+            normalize_weights=payload.normalize_weights,
+            rebalance_mode=payload.rebalance_mode,
+            missing_return_policy=payload.missing_return_policy,
+            transaction_cost_bps=payload.transaction_cost_bps,
+            mar_pct=payload.mar_pct,
+            benchmark_symbol=payload.benchmark_symbol,
+            start_date=payload.start_date,
+            end_date=payload.end_date,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        logger.error(f"Error computing custom portfolio: {e}")
+        raise HTTPException(status_code=500, detail="Custom portfolio calculation failed.")
+
+
+class StrategyBacktestRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    strategy_name: str = Field("Factor Quantile Strategy", min_length=1, max_length=100)
+    symbols: Optional[List[str]] = None
+    start_date: Optional[str] = None
+    end_date: Optional[str] = None
+    rebalance_frequency: str = Field("quarterly", description="quarterly, semi_annual, or annual.")
+    return_horizon: str = Field("3m", description="3m, 6m, or 12m (must match rebalance cadence).")
+    ranking_factor: str = Field("composite_f_score")
+    ranking_direction: str = Field("auto", description="auto, highest_first, or lowest_first.")
+    num_quantiles: int = Field(3, ge=2, le=5)
+    selected_quantile: Optional[int] = Field(None, ge=1, le=5)
+    position_mode: str = Field("long_only")
+    weighting_scheme: str = Field("equal", description="equal or custom.")
+    custom_weights_pct: Optional[Dict[str, float]] = None
+    normalize_weights: bool = Field(False)
+    benchmark_symbol: str = Field("^NSEBANK")
+    transaction_cost_bps: float = Field(0.0, ge=0.0, le=200.0)
+    mar_pct: Optional[float] = None
+
+
+@app.post("/portfolio/strategy")
+def run_portfolio_strategy(payload: StrategyBacktestRequest) -> Dict[str, Any]:
+    try:
+        return compute_strategy_backtest(
+            db,
+            strategy_name=payload.strategy_name,
+            symbols=payload.symbols,
+            start_date=payload.start_date,
+            end_date=payload.end_date,
+            rebalance_frequency=payload.rebalance_frequency,
+            return_horizon=payload.return_horizon,
+            ranking_factor=payload.ranking_factor,
+            ranking_direction=payload.ranking_direction,
+            num_quantiles=payload.num_quantiles,
+            selected_quantile=payload.selected_quantile,
+            position_mode=payload.position_mode,
+            weighting_scheme=payload.weighting_scheme,
+            custom_weights_pct=payload.custom_weights_pct,
+            normalize_weights=payload.normalize_weights,
+            benchmark_symbol=payload.benchmark_symbol,
+            transaction_cost_bps=payload.transaction_cost_bps,
+            mar_pct=payload.mar_pct,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        logger.error(f"Error running strategy backtest: {e}")
+        raise HTTPException(status_code=500, detail="Strategy backtest calculation failed.")
 
 
 @app.get("/data-quality")
@@ -546,25 +716,21 @@ def get_provenance() -> Dict[str, Any]:
 
 
 # ============================================================================
-# RETURN PREDICTION ENGINE (PRESERVED)
+# RETURN PREDICTION ENGINE
 # ============================================================================
 
-def _load_model_coefficients() -> Dict[str, Any]:
-    p = resolve_repo_path("reports/generated/results.json")
-    if not p.exists():
-        return {}
-    with open(p, "r", encoding="utf-8") as f:
-        data = sanitize_json(json.load(f))
-    return data.get("econometrics", {})
-
-
 class PredictionRequest(BaseModel):
+    model_config = ConfigDict(protected_namespaces=())
+
     symbol: str = Field(..., description="NSE ticker symbol of the bank, e.g. HDFCBANK.NS")
     roa: Optional[float] = Field(None, description="Return on Assets (%)")
     nim: Optional[float] = Field(None, description="Net Interest Margin (%)")
     nnpa_ratio: Optional[float] = Field(None, description="Net NPA Ratio (%)")
     crar: Optional[float] = Field(None, description="Capital to Risk-Weighted Assets Ratio (%)")
     casa_ratio: Optional[float] = Field(None, description="Current & Savings Account Ratio (%)")
+    model_type: str = Field("bank_fe", description="Econometric specification: 'bank_fe', 'pooled_ols', or 'twoway_fe'")
+    as_of_date: Optional[str] = Field(None, description="In-sample YYYY-MM-DD date required for 'twoway_fe' fitted prediction")
+    cov_type: str = Field("clustered", description="Covariance estimator: 'clustered', 'robust', or 'unadjusted'")
 
 
 @app.get("/predict/banks")
@@ -615,141 +781,24 @@ def get_bank_history(symbol: str) -> List[Dict[str, Any]]:
 
 @app.post("/predict")
 def predict_return(req: PredictionRequest) -> Dict[str, Any]:
-    model = _load_model_coefficients()
-    if not model or "coefficients" not in model:
-        raise HTTPException(status_code=500, detail="Regression model not found. Run the analysis pipeline first.")
-
-    coef_map = {}
-    for c in model["coefficients"]:
-        coef_map[c["variable"]] = {
-            "beta": c["coefficient"],
-            "se": c["std_err"],
-            "t": c["t_stat"],
-            "p": c["p_value"],
-            "ci_lower": c["ci_lower"],
-            "ci_upper": c["ci_upper"],
-        }
-
-    latest_data: Dict[str, Any] = {}
     try:
-        obs_query = """
-            SELECT roa, nim, nnpa_ratio, crar, casa_ratio,
-                   composite_f_score, as_of_date, reporting_period,
-                   excess_12m_return
-            FROM research_observations
-            WHERE symbol = ?
-            ORDER BY as_of_date DESC
-            LIMIT 1
-        """
-        obs_df = db.fetch_df(obs_query, [req.symbol])
-        if not obs_df.empty:
-            latest_data = safe_df_to_records(obs_df)[0]
+        return predict_bank_return(
+            db=db,
+            symbol=req.symbol,
+            roa=req.roa,
+            nim=req.nim,
+            nnpa_ratio=req.nnpa_ratio,
+            crar=req.crar,
+            casa_ratio=req.casa_ratio,
+            model_type=req.model_type,
+            as_of_date=req.as_of_date,
+            cov_type=req.cov_type,
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
-        logger.warning(f"Could not fetch latest data for {req.symbol}: {e}")
-
-    sector_means = {"roa": 1.3467, "nim": 3.8791, "nnpa_ratio": 1.3075, "crar": 17.0378, "casa_ratio": 45.6314}
-
-    final_inputs = {}
-    for var in ["roa", "nim", "nnpa_ratio", "crar", "casa_ratio"]:
-        user_val = getattr(req, var, None)
-        if user_val is not None:
-            final_inputs[var] = user_val
-        elif latest_data.get(var) is not None:
-            final_inputs[var] = latest_data[var]
-        else:
-            final_inputs[var] = sector_means[var]
-
-    predicted_return = 0.0
-    factor_contributions = []
-    for var in ["roa", "nim", "nnpa_ratio", "crar", "casa_ratio"]:
-        beta = coef_map.get(var, {}).get("beta", 0.0)
-        x_val = final_inputs[var]
-        contribution = beta * x_val
-        predicted_return += contribution
-        factor_contributions.append({
-            "variable": var,
-            "input_value": round(x_val, 4),
-            "coefficient": round(beta, 6),
-            "contribution": round(contribution, 6),
-            "p_value": round(coef_map.get(var, {}).get("p", 1.0), 4),
-            "significant": coef_map.get(var, {}).get("p", 1.0) < 0.05,
-        })
-
-    prediction_se = 0.0
-    for var in ["roa", "nim", "nnpa_ratio", "crar", "casa_ratio"]:
-        se = coef_map.get(var, {}).get("se", 0.0)
-        x_val = final_inputs[var]
-        prediction_se += (se * x_val) ** 2
-    prediction_se = math.sqrt(prediction_se)
-
-    ci_lower = predicted_return - 1.96 * prediction_se
-    ci_upper = predicted_return + 1.96 * prediction_se
-
-    if predicted_return > 0.05:
-        risk_label, risk_color = "BULLISH", "green"
-    elif predicted_return > -0.05:
-        risk_label, risk_color = "NEUTRAL", "amber"
-    else:
-        risk_label, risk_color = "BEARISH", "rose"
-
-    composite_z = 0.0
-    z_scores = {}
-    for var, mean, std in [
-        ("roa", 1.3467, 0.5681),
-        ("nim", 3.8791, 0.6327),
-        ("nnpa_ratio", 1.3075, 1.0205),
-        ("crar", 17.0378, 2.0726),
-        ("casa_ratio", 45.6314, 3.5345),
-    ]:
-        z = (final_inputs[var] - mean) / std if std > 0 else 0.0
-        if var == "nnpa_ratio":
-            z = -z
-        z_scores[var] = round(z, 3)
-        composite_z += z
-    composite_z = composite_z / 5.0
-
-    if composite_z > 0.3:
-        quality_tercile = "Tercile 3 (Strong Fundamentals)"
-    elif composite_z > -0.3:
-        quality_tercile = "Tercile 2 (Median Fundamentals)"
-    else:
-        quality_tercile = "Tercile 1 (Distressed / Weak)"
-
-    return sanitize_json({
-        "symbol": req.symbol,
-        "prediction": {
-            "predicted_excess_12m_return": round(predicted_return, 6),
-            "predicted_return_pct": round(predicted_return * 100, 2),
-            "confidence_interval": {
-                "lower": round(ci_lower, 6),
-                "upper": round(ci_upper, 6),
-                "lower_pct": round(ci_lower * 100, 2),
-                "upper_pct": round(ci_upper * 100, 2),
-            },
-            "prediction_se": round(prediction_se, 6),
-            "risk_classification": risk_label,
-            "risk_color": risk_color,
-        },
-        "inputs_used": final_inputs,
-        "z_scores": z_scores,
-        "composite_f_score": round(composite_z, 4),
-        "quality_tercile": quality_tercile,
-        "factor_contributions": factor_contributions,
-        "model_metadata": {
-            "model_type": model.get("model_type", "twoway_fe"),
-            "r_squared": model.get("r_squared", 0.0),
-            "r_squared_between": model.get("r_squared_between", 0.0),
-            "f_statistic": model.get("f_statistic", 0.0),
-            "f_pvalue": model.get("f_pvalue", 0.0),
-            "nobs": model.get("nobs", 0),
-            "dependent_variable": model.get("dependent_variable", "excess_12m_return"),
-        },
-        "latest_actual": {
-            "as_of_date": latest_data.get("as_of_date"),
-            "reporting_period": latest_data.get("reporting_period"),
-            "actual_excess_12m_return": latest_data.get("excess_12m_return"),
-        },
-    })
+        logger.error(f"Error computing return prediction for {req.symbol}: {e}")
+        raise HTTPException(status_code=500, detail="Return prediction failed.")
 
 
 @app.get("/reports/paper", response_class=HTMLResponse)

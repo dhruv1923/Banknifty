@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { fetchApi } from './api';
+import { InfoIcon } from './components/HelpTooltip';
 import { BankExplorerPage } from './pages/BankExplorerPage';
 import { FundamentalAnalysisPage } from './pages/FundamentalAnalysisPage';
 import { MarketOverviewPage } from './pages/MarketOverviewPage';
@@ -377,6 +378,7 @@ export default function App() {
                     }));
                   }}
                 />
+                <InfoIcon termKey="analysis_date_range" />
               </div>
             )}
 

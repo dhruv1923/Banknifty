@@ -15,6 +15,7 @@ import {
   YAxis,
 } from 'recharts';
 import { fetchApi, formatInr, formatNum, formatPct } from '../api';
+import { InfoIcon, PermanentExplanation, TermLabel } from '../components/HelpTooltip';
 import {
   AccessibleChart,
   EmptyState,
@@ -131,6 +132,7 @@ export function MarketOverviewPage({
           subtext={`Return: ${formatPct(niftyBank.period_return_pct, 2, true)} | CAGR: ${formatPct(niftyBank.annualized_return_pct, 2, true)}`}
           tone={(niftyBank.period_return_pct ?? 0) >= 0 ? 'positive' : 'negative'}
           icon={<TrendingUp size={18} />}
+          helpKey="nifty_bank"
         />
         <KpiCard
           label="NIFTY Bank Risk Profile"
@@ -138,6 +140,8 @@ export function MarketOverviewPage({
           subtext={`Max Drawdown: ${formatPct(niftyBank.max_drawdown_pct)} | Sharpe: ${formatNum(niftyBank.sharpe_ratio, 3)}`}
           tone="accent"
           icon={<Activity size={18} />}
+          helpKey="volatility"
+          helpSummary="Combines annualized return volatility, worst peak-to-trough drawdown, and Sharpe efficiency for ^NSEBANK."
         />
         <KpiCard
           label="Equal-Weight Bank Basket"
@@ -145,12 +149,14 @@ export function MarketOverviewPage({
           subtext={`CAGR: ${formatPct(ew?.annualized_return_pct, 2, true)} | Sharpe: ${formatNum(ew?.sharpe_ratio, 3)}`}
           tone={(ew?.period_return_pct ?? 0) >= 0 ? 'positive' : 'negative'}
           icon={<BarChart2 size={18} />}
+          helpKey="equal_weight_basket"
         />
         <KpiCard
           label="NIFTY 50 Benchmark (^NSEI)"
           value={nifty50 ? formatPct(nifty50.period_return_pct, 2, true) : 'Unavailable'}
           subtext={nifty50 ? `CAGR: ${formatPct(nifty50.annualized_return_pct, 2, true)} | Vol: ${formatPct(nifty50.volatility_pct)}` : 'Benchmark unavailable'}
           tone="neutral"
+          helpKey="nifty_50"
         />
       </div>
 
@@ -158,6 +164,7 @@ export function MarketOverviewPage({
       <div className="grid-2">
         <AccessibleChart
           title="NIFTY Bank Index & Benchmark Comparison (Base = 100)"
+          helpKey="normalized_index_100"
           description={`Cumulative normalized performance of NIFTY Bank (^NSEBANK), Equal-Weight Bank Basket, and NIFTY 50 (${data.resolution} resolution).`}
           summary={`NIFTY Bank closed at ${formatNum(niftyBank.end_price, 2)} (${formatPct(niftyBank.period_return_pct, 2, true)}) vs NIFTY 50 ${formatPct(nifty50?.period_return_pct, 2, true)}.`}
           height={310}
@@ -281,6 +288,7 @@ export function MarketOverviewPage({
       {/* Multi-Stock Price Performance Comparison */}
       <AccessibleChart
         title="Multi-Stock Historical Performance Comparison (Base = 100 vs ^NSEBANK)"
+        helpKey="normalized_index_100"
         description="Select up to 6 banking stocks below to compare cumulative price performance against the NIFTY Bank benchmark."
         height={320}
         tableData={compSeries}
@@ -356,10 +364,14 @@ export function MarketOverviewPage({
       {/* Constituent Performance Table */}
       <div className="panel">
         <div style={{ marginBottom: '0.85rem' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Constituent Stock Performance & Point-in-Time Tenure</h3>
+          <h3 style={{ fontSize: '1rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+            <span>Constituent Stock Performance &amp; Point-in-Time Tenure</span>
+            <InfoIcon termKey="survivorship_bias_control" />
+          </h3>
           <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
             Returns and risk metrics are evaluated strictly within each constituent&apos;s active index membership window. Click any bank to open Bank Explorer.
           </p>
+          <PermanentExplanation termKey="max_drawdown" />
         </div>
         <div className="table-wrap">
           <table className="data-table">
@@ -367,15 +379,15 @@ export function MarketOverviewPage({
             <thead>
               <tr>
                 <th scope="col">Bank</th>
-                <th scope="col">Tenure Window</th>
-                <th scope="col">Start Price</th>
-                <th scope="col">End Price</th>
-                <th scope="col">Period Return</th>
-                <th scope="col">CAGR</th>
-                <th scope="col">Excess vs ^NSEBANK</th>
-                <th scope="col">Volatility</th>
-                <th scope="col">Max DD</th>
-                <th scope="col">Status</th>
+                <th scope="col"><TermLabel label="Tenure Window" termKey="isin" /></th>
+                <th scope="col"><TermLabel label="Start Price" termKey="latest_close_price" /></th>
+                <th scope="col"><TermLabel label="End Price" termKey="latest_close_price" /></th>
+                <th scope="col"><TermLabel label="Period Return" termKey="period_return" /></th>
+                <th scope="col"><TermLabel label="CAGR" termKey="cagr" /></th>
+                <th scope="col"><TermLabel label="Excess vs ^NSEBANK" termKey="excess_return" /></th>
+                <th scope="col"><TermLabel label="Volatility" termKey="volatility" /></th>
+                <th scope="col"><TermLabel label="Max DD" termKey="max_drawdown" /></th>
+                <th scope="col"><TermLabel label="Status" termKey="constituent_status" /></th>
               </tr>
             </thead>
             <tbody>

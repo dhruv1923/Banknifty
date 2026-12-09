@@ -9,6 +9,8 @@ import {
   RefreshCw,
   Table as TableIcon,
 } from 'lucide-react';
+import { InfoIcon, PermanentExplanation } from './HelpTooltip';
+import { getGlossaryEntry } from '../data/glossary';
 
 export function KpiCard({
   label,
@@ -16,12 +18,16 @@ export function KpiCard({
   subtext,
   tone = 'neutral',
   icon,
+  helpKey,
+  helpSummary,
 }: {
   label: string;
   value: string;
   subtext?: string;
   tone?: 'neutral' | 'positive' | 'negative' | 'accent';
   icon?: React.ReactNode;
+  helpKey?: string;
+  helpSummary?: string | false;
 }) {
   const valueColor =
     tone === 'positive'
@@ -32,11 +38,27 @@ export function KpiCard({
       ? 'var(--accent-text)'
       : 'var(--text-primary)';
 
+  const permanentNote =
+    helpSummary === false
+      ? undefined
+      : typeof helpSummary === 'string'
+      ? helpSummary
+      : helpKey
+      ? getGlossaryEntry(helpKey)?.shortText
+      : undefined;
+
   return (
     <div className="panel" style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-        <span className="field-label" style={{ margin: 0 }}>{label}</span>
-        {icon && <span style={{ color: 'var(--accent-text)', display: 'inline-flex' }} aria-hidden="true">{icon}</span>}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
+        <span className="field-label" style={{ margin: 0, lineHeight: 1.4 }}>
+          {label}
+          {helpKey && (
+            <span style={{ display: 'inline-flex', verticalAlign: 'middle', marginLeft: '0.28rem' }}>
+              <InfoIcon termKey={helpKey} />
+            </span>
+          )}
+        </span>
+        {icon && <span style={{ color: 'var(--accent-text)', display: 'inline-flex', flexShrink: 0 }} aria-hidden="true">{icon}</span>}
       </div>
       <div className="mono" style={{ fontSize: '1.65rem', fontWeight: 700, color: valueColor, lineHeight: 1.2 }}>
         {value}
@@ -46,6 +68,7 @@ export function KpiCard({
           {subtext}
         </div>
       )}
+      {permanentNote && <PermanentExplanation termKey={helpKey} text={permanentNote} />}
     </div>
   );
 }
@@ -100,6 +123,7 @@ export function LoadingState({ message = 'Loading empirical dataset...' }: { mes
       className="panel"
       role="status"
       aria-live="polite"
+      aria-busy="true"
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -192,6 +216,7 @@ export function AccessibleChart({
   title,
   description,
   summary,
+  helpKey,
   height = 320,
   children,
   tableData,
@@ -201,6 +226,7 @@ export function AccessibleChart({
   title: string;
   description: string;
   summary?: string;
+  helpKey?: string;
   height?: number;
   children: React.ReactNode;
   tableData?: ReadonlyArray<object>;
@@ -226,8 +252,20 @@ export function AccessibleChart({
         }}
       >
         <div>
-          <h3 id={titleId} style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-            {title}
+          <h3
+            id={titleId}
+            style={{
+              fontSize: '1rem',
+              fontWeight: 700,
+              color: 'var(--text-primary)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              flexWrap: 'wrap',
+            }}
+          >
+            <span>{title}</span>
+            {helpKey && <InfoIcon termKey={helpKey} />}
           </h3>
           <p id={descId} style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
             {description}

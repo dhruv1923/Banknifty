@@ -25,6 +25,7 @@ import {
   Legend,
 } from 'recharts';
 import { fetchApi, formatPct, formatVarLabel } from '../api';
+import { InfoIcon, PermanentExplanation, TermLabel } from '../components/HelpTooltip';
 import {
   AccessibleChart,
   EmptyState,
@@ -57,9 +58,11 @@ export function OverviewPage({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const loadAll = async () => {
+  const loadAll = async (isCancelled?: () => boolean) => {
     setLoading(true);
     setError(null);
+    setMarket(null);
+    setFundamentals(null);
     try {
       const [sumRes, mktRes, fundRes, regRes, dqRes] = await Promise.all([
         fetchApi<DatasetSummary>('/dataset/summary'),
@@ -74,24 +77,32 @@ export function OverviewPage({
         fetchApi<RegressionResponse>('/econometrics/regression'),
         fetchApi<{ quality_score: number }>('/data-quality'),
       ]);
+      if (isCancelled && isCancelled()) return;
       setSummary(sumRes);
       setMarket(mktRes);
       setFundamentals(fundRes);
       setRegression(regRes);
       setQualityScore(dqRes.quality_score ?? null);
     } catch (err) {
+      if (isCancelled && isCancelled()) return;
       setError(err instanceof Error ? err.message : 'Failed to load dashboard overview');
     } finally {
-      setLoading(false);
+      if (!isCancelled || !isCancelled()) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    loadAll();
+    let cancelled = false;
+    loadAll(() => cancelled);
+    return () => {
+      cancelled = true;
+    };
   }, [dateRange.startDate, dateRange.endDate]);
 
   if (loading) return <LoadingState message="Loading BANKQUANT market, fundamental, and econometric summary..." />;
-  if (error) return <ErrorState message={error} onRetry={loadAll} />;
+  if (error) return <ErrorState message={error} onRetry={() => loadAll()} />;
   if (!summary || !market) return <EmptyState title="No overview data" description="Run the pipeline to populate DuckDB." />;
 
   const niftyBank = market.benchmarks['^NSEBANK'];
@@ -123,11 +134,13 @@ export function OverviewPage({
         <div style={{ maxWidth: 820 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.3rem' }}>
             <span className="badge badge-accent">NIFTY Bank Equity Research</span>
-            <span className="badge">
-              {summary.is_fixture_dataset ? 'Deterministic Fixture Panel (SEED=42)' : 'Verified Market & Regulatory Panel'}
+            <span className="badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+              <span>{summary.is_fixture_dataset ? 'Deterministic Fixture Panel (SEED=42)' : 'Verified Market & Regulatory Panel'}</span>
+              <InfoIcon termKey="provenance_mode" />
             </span>
-            <span className="badge badge-positive">
-              Audit Score: {qualityScore !== null ? `${qualityScore.toFixed(1)}/100` : 'Pending'}
+            <span className="badge badge-positive" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+              <span>Audit Score: {qualityScore !== null ? `${qualityScore.toFixed(1)}/100` : 'Pending'}</span>
+              <InfoIcon termKey="data_quality_score" />
             </span>
           </div>
           <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--text-primary)' }}>
@@ -160,6 +173,7 @@ export function OverviewPage({
           subtext={`Period Return: ${formatPct(niftyBank?.period_return_pct, 2, true)} | Vol: ${formatPct(niftyBank?.volatility_pct)}`}
           tone={(niftyBank?.period_return_pct ?? 0) >= 0 ? 'positive' : 'negative'}
           icon={<TrendingUp size={18} />}
+          helpKey="nifty_bank"
         />
         <KpiCard
           label="Equal-Weight Bank Basket"
@@ -167,6 +181,7 @@ export function OverviewPage({
           subtext={`CAGR: ${formatPct(ewIndex?.annualized_return_pct, 2, true)} | Max DD: ${formatPct(ewIndex?.max_drawdown_pct)}`}
           tone={(ewIndex?.period_return_pct ?? 0) >= 0 ? 'positive' : 'negative'}
           icon={<Activity size={18} />}
+          helpKey="equal_weight_basket"
         />
         <KpiCard
           label="Latest Sector ROA / Net NPA"
@@ -174,10 +189,12 @@ export function OverviewPage({
           subtext={`Reporting Period: ${latestSector?.reporting_period ?? 'N/A'} (${latestSector?.bank_count ?? 0} banks)`}
           tone="accent"
           icon={<Layers size={18} />}
+          helpKey="roa"
+          helpSummary="Cross-sectional sector mean Return on Assets vs Net NPA ratio for the latest reported quarter."
         />
         <KpiCard
           label="Two-Way FE Regression"
-          value={regression ? `R² = ${(regression.r_squared * 100).toFixed(2)}%` : 'Unavailable'}
+          value={regression && regression.r_squared !== null ? `R² = ${(regression.r_squared * 100).toFixed(2)}%` : 'Unavailable'}
           subtext={
             sigCoefs.length > 0
               ? `Significant at 5%: ${sigCoefs.map((c) => formatVarLabel(c.variable)).join(', ')} (N=${regression?.nobs})`
@@ -185,6 +202,7 @@ export function OverviewPage({
           }
           tone="neutral"
           icon={<Database size={18} />}
+          helpKey="within_r2"
         />
       </div>
 
@@ -192,6 +210,7 @@ export function OverviewPage({
       <div className="grid-asymmetric">
         <AccessibleChart
           title="NIFTY Bank vs Equal-Weight Constituents & NIFTY 50 (Base = 100)"
+          helpKey="normalized_index_100"
           description={`Normalized cumulative index performance from ${market.selected_range.start_date} to ${market.selected_range.end_date} (${market.resolution} frequency).`}
           summary={`Over the selected window, NIFTY Bank returned ${formatPct(niftyBank?.period_return_pct, 2, true)} while the Equal-Weight constituent basket returned ${formatPct(ewIndex?.period_return_pct, 2, true)}.`}
           height={300}
@@ -232,6 +251,7 @@ export function OverviewPage({
 
         <AccessibleChart
           title="Two-Way Fixed Effects Factor Estimates (β)"
+          helpKey="regression_beta"
           description="Point estimates predicting 12-month forward excess stock returns with bank-clustered standard errors."
           summary={
             sigCoefs.length > 0
@@ -300,10 +320,14 @@ export function OverviewPage({
         <div className="panel">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem' }}>
             <div>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700 }}>Constituent Performance Leaders</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                <span>Constituent Performance Leaders</span>
+                <InfoIcon termKey="period_return" />
+              </h3>
               <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                 Top-performing banks in selected window ({market.selected_range.start_date} to {market.selected_range.end_date})
               </p>
+              <PermanentExplanation termKey="excess_return" />
             </div>
             <button type="button" className="btn" style={{ minHeight: 32, fontSize: '0.78rem' }} onClick={() => onNavigate('screener')}>
               Open Screener
@@ -315,10 +339,10 @@ export function OverviewPage({
               <thead>
                 <tr>
                   <th scope="col">Bank</th>
-                  <th scope="col">Period Return</th>
-                  <th scope="col">Excess vs ^NSEBANK</th>
-                  <th scope="col">Volatility</th>
-                  <th scope="col">Status</th>
+                  <th scope="col"><TermLabel label="Period Return" termKey="period_return" /></th>
+                  <th scope="col"><TermLabel label="Excess vs ^NSEBANK" termKey="excess_return" /></th>
+                  <th scope="col"><TermLabel label="Volatility" termKey="volatility" /></th>
+                  <th scope="col"><TermLabel label="Status" termKey="constituent_status" /></th>
                 </tr>
               </thead>
               <tbody>
@@ -345,6 +369,7 @@ export function OverviewPage({
 
         <AccessibleChart
           title="Sector Asset Quality & Profitability Trajectory"
+          helpKey="nnpa_ratio"
           description="Quarterly cross-sectional mean Net NPA (%) and Return on Assets (%) across eligible constituents."
           summary={`Across ${fundamentals?.sector_timeseries.length ?? 0} quarters, latest mean ROA is ${latestSector?.avg_roa?.toFixed(2) ?? 'N/A'}% and mean Net NPA is ${latestSector?.avg_nnpa?.toFixed(2) ?? 'N/A'}%.`}
           height={265}

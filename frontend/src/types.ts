@@ -118,6 +118,8 @@ export interface BankFundamentalRow {
   crar: number | null;
   casa_ratio: number | null;
   cost_to_income_ratio: number | null;
+  loan_growth_yoy?: number | null;
+  deposit_growth_yoy?: number | null;
   composite_f_score: number | null;
   pb_ratio?: number | null;
   pe_ratio?: number | null;
@@ -198,33 +200,155 @@ export interface RegressionCoefficient {
   fdr_significant?: boolean;
 }
 
+export interface VifRow {
+  Predictor: string;
+  VIF: number | null;
+  Tolerance: number | null;
+  Flagged_High_Multicollinearity: boolean;
+  Nobs?: number;
+  Estimable?: boolean;
+  Status?: string;
+}
+
+export interface DescriptiveStatRow {
+  Variable: string;
+  Count: number;
+  Missing: number;
+  Mean: number | null;
+  'Std Dev': number | null;
+  Min: number | null;
+  'Q25 (25%)': number | null;
+  Median: number | null;
+  'Q75 (75%)': number | null;
+  Max: number | null;
+  Skewness: number | null;
+  Kurtosis: number | null;
+  Status?: string;
+  Entities?: number;
+}
+
+export interface SubperiodResult {
+  regime?: string;
+  label?: string;
+  start_date?: string | null;
+  end_date?: string | null;
+  model_type?: string;
+  dependent_variable?: string;
+  cov_type?: string;
+  total_rows?: number;
+  nobs?: number;
+  num_entities?: number;
+  estimable?: boolean;
+  status?: string;
+  r_squared?: number | null;
+  r_squared_type?: string;
+  f_statistic?: number | null;
+  f_pvalue?: number | null;
+  coefficients?: RegressionCoefficient[];
+  error?: string;
+}
+
+export interface RobustnessResponse {
+  model_type?: string;
+  dependent_variable?: string;
+  cov_type?: string;
+  predictors?: string[];
+  start_date?: string | null;
+  end_date?: string | null;
+  symbols?: string[] | null;
+  total_filtered_rows?: number;
+  fdr_adjusted_pvalues?: {
+    reject: boolean[];
+    pvals_corrected: number[];
+  };
+  subperiods?: Record<string, SubperiodResult>;
+}
+
 export interface RegressionResponse {
+  estimable?: boolean;
   insufficient_data?: boolean;
   message?: string;
+  engine?: string;
   model_type: string;
   dependent_variable: string;
   cov_type: string;
+  se_method?: string;
   nobs: number;
   num_entities: number;
-  r_squared: number;
+  df_resid?: number;
+  r_squared: number | null;
+  r_squared_type?: string;
+  r_squared_within?: number | null;
+  r_squared_overall?: number | null;
   r_squared_between: number | null;
+  adj_r_squared?: number | null;
   f_statistic: number | null;
   f_pvalue: number | null;
   coefficients: RegressionCoefficient[];
-  vif?: Array<{
-    Predictor: string;
-    VIF: number | null;
-    Tolerance: number | null;
-    Flagged_High_Multicollinearity: boolean;
-  }>;
+  vif?: VifRow[];
 }
 
 export interface CorrelationResponse {
   method: 'pearson' | 'spearman';
+  start_date?: string | null;
+  end_date?: string | null;
+  symbols?: string[] | null;
   nobs: number;
+  complete_cases?: number;
   variables: string[];
   matrix: Array<Record<string, string | number | null>>;
   pvalues: Array<Record<string, string | number | null>>;
+  pair_counts?: Array<Record<string, string | number | null>>;
+}
+
+export interface ScreenerResponse {
+  total_universe: number;
+  matched_count: number;
+  page: number;
+  page_size: number;
+  total_pages: number;
+  has_next: boolean;
+  has_prev: boolean;
+  out_of_range?: boolean;
+  observation_date_max?: string | null;
+  active_filters?: string[];
+  pagination?: {
+    page: number;
+    page_size: number;
+    matched_count: number;
+    total_pages: number;
+    has_next: boolean;
+    has_prev: boolean;
+    out_of_range: boolean;
+    start_index: number;
+    end_index: number;
+  };
+  bounds: Record<string, { min: number; max: number }>;
+  results: BankFundamentalRow[];
+}
+
+export interface PortfolioStrategySummary {
+  id: string;
+  name: string;
+  cumulative_return_pct: number | null;
+  annualized_return_pct: number | null;
+  gross_cumulative_return_pct?: number | null;
+  gross_annualized_return_pct?: number | null;
+  total_cost_drag_pct?: number | null;
+  benchmark_excess_cumulative_pct?: number | null;
+  benchmark_excess_cagr_pct?: number | null;
+  volatility_pct: number | null;
+  downside_deviation_pct?: number | null;
+  sharpe_ratio: number | null;
+  sortino_ratio?: number | null;
+  mar_annual_pct?: number | null;
+  sortino_status?: string | null;
+  max_drawdown_pct: number | null;
+  avg_rebalance_turnover_pct?: number | null;
+  num_rebalances?: number;
+  winning_periods?: number;
+  losing_periods?: number;
+  win_rate_pct?: number | null;
 }
 
 export interface PortfolioAnalysisResponse {
@@ -232,16 +356,9 @@ export interface PortfolioAnalysisResponse {
   signal_inverted: boolean;
   transaction_cost_bps: number;
   risk_free_rate_annual_pct: number;
+  mar_annual_pct?: number;
   num_quarters: number;
-  strategies_summary: Array<{
-    id: string;
-    name: string;
-    cumulative_return_pct: number | null;
-    annualized_return_pct: number | null;
-    volatility_pct: number | null;
-    sharpe_ratio: number | null;
-    max_drawdown_pct: number | null;
-  }>;
+  strategies_summary: PortfolioStrategySummary[];
   cumulative_series: Array<{
     date: string;
     reporting_period: string;
@@ -257,17 +374,130 @@ export interface PortfolioAnalysisResponse {
   tercile_12m_excess_sort: {
     error?: string;
     num_periods?: number;
+    inference?: {
+      method: string | null;
+      inference_available: boolean;
+      hac_lags: number;
+      holding_months: number | null;
+      observation_interval_months: number | null;
+      lag_rationale: string;
+    };
     summary?: Array<{
       Portfolio: string;
-      Mean_Return: number;
-      Std_Dev: number;
-      Sharpe_Ratio: number;
-      Min_Return: number;
-      Max_Return: number;
+      Mean_Return: number | null;
+      Std_Dev: number | null;
+      Sharpe_Ratio: number | null;
+      Min_Return: number | null;
+      Max_Return: number | null;
+      Std_Error?: number | null;
       T_Statistic: number | null;
       P_Value: number | null;
+      Inference_Available?: boolean | null;
+      Inference_Method?: string | null;
+      HAC_Lags?: number | null;
     }>;
   };
+}
+
+export interface RebalanceLogEntry {
+  date: string;
+  reporting_period: string;
+  holdings_count: number;
+  holdings: string;
+  turnover_pct: number;
+  traded_notional_pct: number;
+  cost_drag_pct: number;
+  gross_return_pct: number;
+  net_return_pct: number;
+  benchmark_return_pct: number;
+  active_return_pct: number;
+}
+
+export interface CustomPortfolioResponse {
+  estimable: boolean;
+  message?: string;
+  submitted_weights_pct: Record<string, number>;
+  submitted_weight_sum_pct: number;
+  effective_weights_pct: Record<string, number>;
+  weights_normalized: boolean;
+  rebalance_mode: 'quarterly' | 'buy_and_hold';
+  missing_return_policy: 'strict' | 'renormalize_available';
+  benchmark_symbol: string;
+  transaction_cost_bps: number;
+  risk_free_rate_annual_pct: number;
+  mar_annual_pct: number;
+  num_periods: number;
+  skipped_periods: Array<{ date: string; reporting_period: string; reason: string; missing_symbols?: string[] }>;
+  renormalized_periods: Array<{ date: string; reporting_period: string; missing_symbols: string[]; active_count: number }>;
+  strategies_summary: PortfolioStrategySummary[];
+  cumulative_series: Array<{
+    date: string;
+    reporting_period: string;
+    custom_net_idx: number;
+    custom_gross_idx: number;
+    equal_weight_idx: number;
+    benchmark_idx: number;
+    custom_drawdown_pct: number;
+    ew_drawdown_pct: number;
+    bm_drawdown_pct: number;
+  }>;
+  constituent_exposures: Array<{
+    symbol: string;
+    target_weight_pct: number;
+    avg_realized_weight_pct: number | null;
+    final_drifted_weight_pct: number | null;
+    periods_held: number;
+    avg_quarterly_return_pct: number | null;
+    avg_quarterly_contribution_pct: number | null;
+  }>;
+  rebalance_log: RebalanceLogEntry[];
+}
+
+export interface StrategyBacktestResponse {
+  estimable: boolean;
+  message?: string;
+  config: {
+    strategy_name: string;
+    symbols: string[] | null;
+    start_date: string | null;
+    end_date: string | null;
+    rebalance_frequency: string;
+    return_horizon: string;
+    ranking_factor: string;
+    ranking_direction: string;
+    signal_inverted: boolean;
+    num_quantiles: number;
+    selected_quantile: number;
+    position_mode: string;
+    weighting_scheme: string;
+    weights_normalized: boolean;
+    benchmark_symbol: string;
+    transaction_cost_bps: number;
+    mar_annual_pct: number;
+  };
+  num_rebalances: number;
+  skipped_periods: Array<{ date: string; reporting_period: string; reason: string }>;
+  strategies_summary: PortfolioStrategySummary[];
+  quantile_summary: PortfolioStrategySummary[];
+  cumulative_series: Array<{
+    date: string;
+    reporting_period: string;
+    strategy_net_idx: number;
+    strategy_gross_idx: number;
+    equal_weight_idx: number;
+    benchmark_idx: number;
+    strategy_drawdown_pct: number;
+    ew_drawdown_pct: number;
+    bm_drawdown_pct: number;
+  }>;
+  constituent_exposures: Array<{
+    symbol: string;
+    periods_held: number;
+    holding_frequency_pct: number;
+    avg_weight_when_held_pct: number;
+    avg_period_return_pct: number;
+  }>;
+  rebalance_log: RebalanceLogEntry[];
 }
 
 export interface DataSourceItem {

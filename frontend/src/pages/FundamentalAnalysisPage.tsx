@@ -14,6 +14,8 @@ import {
   YAxis,
 } from 'recharts';
 import { fetchApi, formatPct, formatVarLabel } from '../api';
+import { InfoIcon, PermanentExplanation, TermLabel } from '../components/HelpTooltip';
+import { getGlossaryEntry } from '../data/glossary';
 import { AccessibleChart, EmptyState, ErrorState, LoadingState } from '../components/ui';
 import type { DateRange, FundamentalDefinition, FundamentalsPanelResponse } from '../types';
 
@@ -101,17 +103,22 @@ export function FundamentalAnalysisPage({
       <div className="panel" style={{ borderLeft: '4px solid var(--accent)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
           <div>
-            <h2 style={{ fontSize: '1.1rem', fontWeight: 700 }}>Fundamental Banking Ratio Analysis</h2>
+            <h2 style={{ fontSize: '1.1rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+              <span>Fundamental Banking Ratio Analysis</span>
+              <InfoIcon termKey="unavailable_metric" />
+            </h2>
             <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
               Evaluates all 8 core banking ratios (ROE, ROA, NIM, Gross NPA, Net NPA, CASA, CRAR, Cost-to-Income) with point-in-time reporting
               periods. Missing values are explicitly marked as <strong>Unavailable</strong>.
             </p>
+            <PermanentExplanation termKey="effective_date" />
           </div>
           <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
             <span className="badge badge-accent">{panel.sector_timeseries.length} Quarters</span>
             <span className="badge">{panel.latest_by_bank.length} Banks Tracked</span>
-            <span className="badge">
-              Source: {panel.latest_by_bank[0]?.raw_source || 'FIXTURE_INGESTION'}
+            <span className="badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+              <span>Source: {panel.latest_by_bank[0]?.raw_source || 'FIXTURE_INGESTION'}</span>
+              <InfoIcon termKey="provenance_mode" />
             </span>
           </div>
         </div>
@@ -121,6 +128,15 @@ export function FundamentalAnalysisPage({
       <div className="grid-2">
         <AccessibleChart
           title="Historical Sector Ratio Trends (Quarterly Cross-Sectional Mean)"
+          helpKey={
+            trendGroup === 'profitability'
+              ? 'roe'
+              : trendGroup === 'asset_quality'
+              ? 'gnpa_ratio'
+              : trendGroup === 'capital'
+              ? 'crar'
+              : 'cost_to_income_ratio'
+          }
           description="Select a ratio category to inspect sector-wide banking fundamentals over time."
           height={310}
           tableData={panel.sector_timeseries}
@@ -201,6 +217,7 @@ export function FundamentalAnalysisPage({
 
         <AccessibleChart
           title={`Bank-Wise Comparison: ${metricMeta.label}`}
+          helpKey={compareMetric}
           description="Latest available observation per bank within the selected date window (sorted descending)."
           height={310}
           tableData={compareChartData}
@@ -260,7 +277,8 @@ export function FundamentalAnalysisPage({
           <div>
             <h3 style={{ fontSize: '1rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
               <Layers size={17} style={{ color: 'var(--accent-text)' }} aria-hidden="true" />
-              Latest Bank-Wise Fundamental Ratios & Reporting Periods
+              <span>Latest Bank-Wise Fundamental Ratios &amp; Reporting Periods</span>
+              <InfoIcon termKey="effective_date" />
             </h3>
             <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
               Displays each bank&apos;s latest point-in-time snapshot within the date range. Click any ticker to inspect full history.
@@ -273,17 +291,17 @@ export function FundamentalAnalysisPage({
             <thead>
               <tr>
                 <th scope="col">Bank</th>
-                <th scope="col">Period</th>
-                <th scope="col">Effective Date</th>
-                <th scope="col">ROE</th>
-                <th scope="col">ROA</th>
-                <th scope="col">NIM</th>
-                <th scope="col">Gross NPA</th>
-                <th scope="col">Net NPA</th>
-                <th scope="col">CASA</th>
-                <th scope="col">CRAR</th>
-                <th scope="col">Cost/Income</th>
-                <th scope="col">Provenance</th>
+                <th scope="col"><TermLabel label="Period" termKey="reporting_period" /></th>
+                <th scope="col"><TermLabel label="Effective Date" termKey="effective_date" /></th>
+                <th scope="col"><TermLabel label="ROE" termKey="roe" /></th>
+                <th scope="col"><TermLabel label="ROA" termKey="roa" /></th>
+                <th scope="col"><TermLabel label="NIM" termKey="nim" /></th>
+                <th scope="col"><TermLabel label="Gross NPA" termKey="gnpa_ratio" /></th>
+                <th scope="col"><TermLabel label="Net NPA" termKey="nnpa_ratio" /></th>
+                <th scope="col"><TermLabel label="CASA" termKey="casa_ratio" /></th>
+                <th scope="col"><TermLabel label="CRAR" termKey="crar" /></th>
+                <th scope="col"><TermLabel label="Cost/Income" termKey="cost_to_income_ratio" /></th>
+                <th scope="col"><TermLabel label="Provenance" termKey="provenance_mode" /></th>
               </tr>
             </thead>
             <tbody>
@@ -354,7 +372,12 @@ export function FundamentalAnalysisPage({
             <tbody>
               {definitions.map((d) => (
                 <tr key={d.variable_id}>
-                  <td style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{d.display_name}</td>
+                  <td style={{ fontWeight: 700, color: 'var(--text-primary)' }}>
+                    <span className="term-label-wrap">
+                      <span>{d.display_name}</span>
+                      {getGlossaryEntry(d.variable_id) && <InfoIcon termKey={d.variable_id} />}
+                    </span>
+                  </td>
                   <td style={{ textAlign: 'left' }}><span className="badge">{d.category}</span></td>
                   <td style={{ textAlign: 'left', whiteSpace: 'normal', minWidth: 220 }}>{d.definition}</td>
                   <td className="mono" style={{ textAlign: 'left', fontSize: '0.78rem', whiteSpace: 'normal', minWidth: 180 }}>{d.formula}</td>
